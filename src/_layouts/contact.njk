@@ -58,7 +58,7 @@ layout: "base.njk"
                 <p class="font-body-md text-sm text-secondary mb-8 leading-relaxed">{{ form.description }}</p>
                 
                 <form class="flex flex-col gap-5" id="consultation-form" action="https://api.web3forms.com/submit" method="POST">
-                    <!-- Web3Forms Config -->
+                    <!-- Web3Forms Config (Registered under care@northlitesolar.com) -->
                     <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY_HERE">
                     <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
                     
@@ -98,7 +98,7 @@ layout: "base.njk"
             </div>
         </div>
         
-        <!-- Full-width Cal.com Inline Scheduler -->
+        <!-- Full-width Cal.com Inline Scheduler (Associated with care@northlitesolar.com) -->
         <div class="lg:col-span-12 bg-pure-white border border-outline-variant/30 rounded-sm p-8 md:p-12 reveal delay-200 mt-8">
             <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">Meetings //</span>
             <h2 class="font-headline-md text-2xl text-slate-deep font-bold mb-2">Schedule a Technical Consultation</h2>
@@ -131,7 +131,7 @@ layout: "base.njk"
             // Check if key is configured
             const keyInput = form.querySelector('input[name="access_key"]');
             if (keyInput.value === 'YOUR_WEB3FORMS_ACCESS_KEY_HERE') {
-                alert('Form Integration: Please configure your Web3Forms access key first.');
+                alert('Form Integration: Please configure your Web3Forms access key (associated with care@northlitesolar.com) first.');
                 return;
             }
 
@@ -200,7 +200,7 @@ layout: "base.njk"
                     cal("init", L.y.config);
                     
                     // Replace fallback placeholder link and load inline
-                    // Set your real link in place of 'YOUR_CAL_COM_USERNAME_HERE/30min'
+                    // Set your real link in place of 'YOUR_CAL_COM_USERNAME_HERE/30min' (associated with care@northlitesolar.com)
                     cal("inline", {
                         elementOrSelector: "#cal-booking-embed",
                         calLink: "YOUR_CAL_COM_USERNAME_HERE/30min",
