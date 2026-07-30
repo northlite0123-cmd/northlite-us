@@ -4,15 +4,16 @@ layout: "base.njk"
 <main class="pt-[72px] md:pt-[80px] bg-background">
 
     <!-- Hero Section -->
-    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-16 reveal">
-        <div class="relative w-full h-[40vh] md:h-[50vh] rounded-sm overflow-hidden border border-outline-variant/30">
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-20 reveal">
+        <div class="relative w-full h-[40vh] md:h-[48vh] rounded-sm overflow-hidden border border-outline-variant/30">
             <img alt="{{ title }} Hero Image" class="absolute inset-0 w-full h-full object-cover" src="{{ hero.image }}"/>
-            <div class="absolute inset-0 bg-slate-deep/60 flex items-center justify-center p-6 md:p-8">
-                <div class="text-center max-w-3xl">
-                    <h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-pure-white mb-4 leading-tight font-bold tracking-tight">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-deep/95 via-slate-deep/75 to-transparent flex items-center p-8 md:p-14">
+                <div class="max-w-3xl">
+                    <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block font-bold">Philanthropy &amp; Community</span>
+                    <h1 class="font-display-lg text-3xl md:text-4xl lg:text-[50px] text-pure-white mb-4 leading-tight font-bold tracking-tight">
                         {{ hero.title }}
                     </h1>
-                    <p class="font-body-lg text-body-lg text-secondary-fixed-dim/90">
+                    <p class="font-body-lg text-body-md text-secondary-fixed-dim/95 leading-relaxed">
                         {{ hero.subtitle }}
                     </p>
                 </div>
@@ -21,11 +22,13 @@ layout: "base.njk"
     </section>
 
     <!-- Intro Mission Block -->
-    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-20 reveal">
-        <div class="bg-pure-white rounded-sm p-8 md:p-12 border border-outline-variant/30 text-center max-w-4xl mx-auto">
-            <span class="material-symbols-outlined text-primary text-5xl mb-4 block" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
-            <h2 class="font-headline-lg text-headline-lg text-slate-deep mb-6 font-bold">{{ intro.heading }}</h2>
-            <p class="font-body-lg text-body-lg text-secondary leading-relaxed">
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 reveal">
+        <div class="bg-pure-white rounded-sm p-8 md:p-12 border border-outline-variant/30 text-center max-w-4xl mx-auto shadow-sm">
+            <div class="w-14 h-14 rounded-full bg-surface-container-low border border-outline-variant/20 flex items-center justify-center mx-auto mb-6 text-primary">
+                <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <h2 class="font-headline-lg text-2xl md:text-3xl text-slate-deep mb-6 font-bold">{{ intro.heading }}</h2>
+            <p class="font-body-lg text-body-md text-secondary leading-relaxed max-w-3xl mx-auto">
                 {{ intro.body }}
             </p>
         </div>
@@ -34,31 +37,51 @@ layout: "base.njk"
     <!-- Philanthropic Initiatives Section -->
     <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24">
         <div class="mb-16 text-center reveal">
-            <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">What We Do</span>
+            <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block font-bold">What We Do</span>
             <h2 class="font-headline-lg text-3xl md:text-headline-lg text-slate-deep font-bold">{{ initiatives.title }}</h2>
         </div>
 
-        <div class="tech-grid grid grid-cols-1 lg:grid-cols-3">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {% for item in initiatives.list %}
-            <div class="tech-grid-cell flex flex-col justify-start">
-                <!-- Icon badge -->
-                <div class="w-12 h-12 rounded-sm {{ item.badge_bg }} flex items-center justify-center mb-6 flex-shrink-0">
-                    <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1;">{{ item.icon }}</span>
+            <div class="bg-pure-white border border-outline-variant/30 rounded-sm p-8 flex flex-col justify-between shadow-sm hover:border-primary transition-all duration-300">
+                <div>
+                    <!-- Header with Vector Icon -->
+                    <div class="flex items-center justify-between mb-6 pb-3 border-b border-outline-variant/20">
+                        <span class="font-mono text-xs text-primary uppercase tracking-wider font-bold">Initiative 0{{ loop.index }}</span>
+                        <div class="w-10 h-10 rounded-sm bg-surface-container-low border border-outline-variant/20 flex items-center justify-center text-primary">
+                            {% if loop.index == 1 %}
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 14m-2 0a2 2 0 104 0 2 2 0 10-4 0M12 21a9 9 0 010-18c3.06 0 5.75 1.54 7.34 3.9M12 3v18"/></svg>
+                            {% elif loop.index == 2 %}
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                            {% else %}
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Unique Initiative Image Frame -->
+                    {% if item.image %}
+                    <div class="aspect-[16/10] w-full border border-outline-variant/20 overflow-hidden rounded-sm mb-6 bg-slate-50">
+                        <img alt="{{ item.title }}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" src="{{ item.image }}"/>
+                    </div>
+                    {% endif %}
+
+                    <!-- Title & Description -->
+                    <h3 class="font-headline-md text-slate-deep mb-3 text-xl font-bold">{{ item.title }}</h3>
+                    <p class="font-body-md text-sm text-secondary mb-6 leading-relaxed">
+                        {{ item.description }}
+                    </p>
+
+                    <!-- Detailed Points with Inline SVG Checkmarks -->
+                    <ul class="space-y-3 font-body-md text-xs text-secondary border-t border-outline-variant/20 pt-5 mt-auto">
+                        {% for point in item.points %}
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span class="leading-relaxed">{{ point }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
                 </div>
-                <!-- Title & Description -->
-                <h3 class="font-headline-md text-slate-deep mb-4 text-[22px] font-bold">{{ item.title }}</h3>
-                <p class="font-body-md text-body-md text-secondary mb-6 leading-relaxed">
-                    {{ item.description }}
-                </p>
-                <!-- Detailed Points -->
-                <ul class="space-y-4 font-body-md text-body-md text-on-surface-variant border-t border-outline-variant/20 pt-6 mt-auto">
-                    {% for point in item.points %}
-                    <li class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-eco-growth text-[20px] mt-0.5 flex-shrink-0">check_circle</span>
-                        <span class="leading-normal">{{ point }}</span>
-                    </li>
-                    {% endfor %}
-                </ul>
             </div>
             {% endfor %}
         </div>
@@ -66,23 +89,23 @@ layout: "base.njk"
 
     <!-- Partnership Section -->
     <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 reveal">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center bg-pure-white rounded-sm border border-outline-variant/30 p-8 md:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-pure-white rounded-sm border border-outline-variant/30 p-8 md:p-12 shadow-sm">
             <!-- Left Info Panel -->
             <div class="lg:col-span-8">
-                <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">Collaboration</span>
-                <h3 class="font-headline-lg text-3xl text-slate-deep mb-6 leading-tight font-bold">{{ partnership.title }}</h3>
-                <p class="font-body-lg text-body-lg text-secondary leading-relaxed mb-6">
+                <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block font-bold">Collaboration</span>
+                <h3 class="font-headline-lg text-2xl md:text-3xl text-slate-deep mb-4 leading-tight font-bold">{{ partnership.title }}</h3>
+                <p class="font-body-md text-sm md:text-base text-secondary leading-relaxed mb-4">
                     {{ partnership.body }}
                 </p>
-                <p class="font-body-md text-body-md text-secondary italic">
+                <p class="font-body-md text-xs text-secondary italic">
                     {{ partnership.cta_text }}
                 </p>
             </div>
             <!-- Right CTA button -->
             <div class="lg:col-span-4 flex justify-center lg:justify-end">
-                <a href="mailto:{{ partnership.email }}" class="bg-primary text-pure-white font-mono text-xs uppercase tracking-wider px-8 py-4 rounded-sm hover:bg-slate-deep transition-all flex items-center space-x-2 border border-primary w-full sm:w-auto text-center justify-center">
+                <a href="mailto:{{ partnership.email }}" class="bg-primary text-pure-white font-mono text-xs uppercase tracking-wider px-8 py-4 rounded-sm hover:bg-slate-deep transition-all flex items-center gap-2 border border-primary w-full sm:w-auto text-center justify-center font-bold">
                     <span>Contact the Foundation</span>
-                    <span class="material-symbols-outlined text-[20px]">mail</span>
+                    <svg class="w-4 h-4 text-pure-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                 </a>
             </div>
         </div>

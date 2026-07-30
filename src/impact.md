@@ -4,7 +4,7 @@ title: "Impact"
 hero:
   title: "Powering Real Progress"
   subtitle: "Expanding energy access, reducing carbon footprint, and driving sustainable growth."
-  image: "/assets/images/homepage.png"
+  image: "/assets/images/hero_solar.jpg"
 intro:
   heading: "Powering Real Progress"
   body: "At NorthLite Solar, impact is not a secondary goal, it is our central measure of success. For over 16 years, we have worked to prove that renewable energy can lift communities, support economic growth, and combat climate change. As we enter the United States market, we carry this double commitment: helping American businesses and families reduce their carbon footprint while continuing to expand energy access across West Africa."
@@ -13,23 +13,23 @@ pillars:
   list:
     - title: "Decarbonizing Commercial Operations"
       icon: "co2"
-      badge_bg: "bg-eco-growth/10 text-eco-growth"
+      image: "/assets/images/Q4A1292-1-scaled.jpg.jpeg"
       description: "We help commercial and industrial enterprises transition away from heavy grid electricity and diesel backup systems."
       points:
         - "Carbon Offsets: Our active solar arrays prevent thousands of metric tons of CO₂ emissions annually."
         - "Operational Health: Replacing diesel generators reduces local noise and air pollution, fostering safer environments for workers."
         - "Long-Term Savings: Energy savings are reinvested directly into business growth and job creation."
     - title: "Bringing Stability to Rural Communities"
-      icon: "diversity_3"
-      badge_bg: "bg-primary-container/20 text-primary"
+      icon: "community"
+      image: "/assets/images/d1ba0c7e-5961-48e8-a714-2032249efd33.jpg.jpeg"
       description: "In West Africa, we design and install solar solutions where power grids are weak or non-existent."
       points:
         - "Clinical Utility: Electrifying healthcare centers ensures vaccine refrigeration, lighting for overnight medical operations, and functioning emergency equipment."
         - "Agricultural Growth: Solar-powered water pumps allow local farmers to grow crops year-round, bypassing seasonal droughts."
         - "Off-Grid Franchises: We train local technicians to operate and maintain decentralized microgrids, establishing new circular energy economies."
     - title: "Connecting the Diaspora"
-      icon: "flight_takeoff"
-      badge_bg: "bg-tertiary-fixed-dim/20 text-tertiary"
+      icon: "diaspora"
+      image: "/assets/images/pic-898989.png"
       description: "We provide a trusted bridge for the Ghanaian diaspora living in the United States to purchase and install clean, high-performance solar installations for their families, businesses, and community buildings back home in Ghana. This channels US-earned capital directly into sustainable local infrastructure."
 sdgs:
   title: "Sustainable Development Goals (SDGs) We Support"
