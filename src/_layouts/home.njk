@@ -214,26 +214,28 @@ layout: "base.njk"
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div class="border border-white/10 p-8 rounded-sm bg-white/5 backdrop-blur-sm">
                 <h3 class="text-xl font-mono uppercase tracking-wider mb-6 flex items-center gap-3">
-                    <img src="https://flagcdn.com/w40/gh.png" alt="Ghana Flag" class="w-8 h-auto rounded-sm"> Ghana Operations
+                    <svg class="w-7 h-5 rounded-sm border border-white/20 overflow-hidden flex-shrink-0" viewBox="0 0 640 480"><path fill="#006b3f" d="M0 0h640v480H0z"/><path fill="#fcd116" d="M0 0h640v320H0z"/><path fill="#ce1126" d="M0 0h640v160H0z"/><polygon fill="#000" points="320,165 334,208 379,208 342,235 356,278 320,251 283,278 297,235 260,208 305,208"/></svg>
+                    <span>Ghana Operations</span>
                 </h3>
                 <ul class="space-y-4 text-white/80 font-body-md text-sm">
                     {% for item in footprints.ghana_points %}
                     <li class="flex items-start gap-3 leading-relaxed">
-                        <span class="material-symbols-outlined text-primary-fixed text-lg mt-0.5">check_circle</span>
-                        {{ item }}
+                        <svg class="w-5 h-5 text-primary-fixed mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>{{ item }}</span>
                     </li>
                     {% endfor %}
                 </ul>
             </div>
             <div class="border border-white/10 p-8 rounded-sm bg-white/5 backdrop-blur-sm">
                 <h3 class="text-xl font-mono uppercase tracking-wider mb-6 flex items-center gap-3">
-                    <img src="https://flagcdn.com/w40/us.png" alt="US Flag" class="w-8 h-auto rounded-sm"> United States HQ
+                    <svg class="w-7 h-5 rounded-sm border border-white/20 overflow-hidden flex-shrink-0" viewBox="0 0 640 480"><path fill="#bd3d44" d="M0 0h640v480H0z"/><path stroke="#fff" stroke-width="37" d="M0 55.4h640M0 129.2h640M0 203h640M0 276.9h640M0 350.7h640M0 424.6h640"/><path fill="#192f5d" d="M0 0h256v258.5H0z"/></svg>
+                    <span>United States HQ</span>
                 </h3>
                 <ul class="space-y-4 text-white/80 font-body-md text-sm">
                     {% for item in footprints.us_points %}
                     <li class="flex items-start gap-3 leading-relaxed">
-                        <span class="material-symbols-outlined text-primary-fixed text-lg mt-0.5">check_circle</span>
-                        {{ item }}
+                        <svg class="w-5 h-5 text-primary-fixed mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>{{ item }}</span>
                     </li>
                     {% endfor %}
                 </ul>

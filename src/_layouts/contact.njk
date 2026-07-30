@@ -24,7 +24,11 @@ layout: "base.njk"
                 <div class="space-y-4">
                     {% for item in direct_contact.list %}
                     <a href="{{ item.link }}" class="group flex items-start p-4 bg-surface hover:bg-surface-container-low rounded-sm border border-outline-variant/20 hover:border-primary transition-all duration-200">
-                        <span class="material-symbols-outlined text-primary text-[24px] mr-4 mt-1">{{ item.icon }}</span>
+                        {% if item.icon == "mail" %}
+                        <svg class="w-6 h-6 text-primary mr-4 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        {% else %}
+                        <svg class="w-6 h-6 text-primary mr-4 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        {% endif %}
                         <div>
                             <span class="block text-[10px] text-secondary uppercase tracking-widest font-mono mb-1">{{ item.label }}</span>
                             <span class="font-mono text-xs text-slate-deep font-bold group-hover:text-primary transition-colors">{{ item.value }}</span>
@@ -156,7 +160,7 @@ layout: "base.njk"
                 if (response.status == 200) {
                     form.parentElement.innerHTML = `
                         <div class="text-center py-12">
-                            <span class="material-symbols-outlined text-primary text-5xl mb-4 block" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            <svg class="w-12 h-12 text-primary mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             <h3 class="font-headline-md text-xl text-slate-deep font-bold mb-2">Message Sent</h3>
                             <p class="font-body-md text-sm text-secondary leading-relaxed max-w-md mx-auto">
                                 Thank you for contacting NorthLite Solar. Your request has been recorded. Our team will review the details and respond within 24 hours.
