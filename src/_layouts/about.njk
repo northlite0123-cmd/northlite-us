@@ -9,7 +9,7 @@ layout: "base.njk"
             <img alt="Solar Power Grid Hero Image" class="absolute inset-0 w-full h-full object-cover" src="{{ hero.image }}"/>
             <div class="absolute inset-0 bg-gradient-to-r from-slate-deep/95 via-slate-deep/70 to-transparent flex items-center p-8 md:p-12">
                 <div class="max-w-3xl">
-                    <span class="font-mono text-[10px] text-primary uppercase tracking-widest mb-3 block">About NorthLite //</span>
+                    <span class="font-mono text-[10px] text-primary uppercase tracking-widest mb-3 block">About NorthLite</span>
                     <h1 class="font-display-lg text-headline-lg-mobile md:text-[40px] lg:text-[52px] text-pure-white leading-tight font-bold tracking-tight">
                         {{ hero.title }}
                     </h1>
@@ -24,7 +24,7 @@ layout: "base.njk"
             
             <!-- Left Panel: CEO Quote & Cursive Signature -->
             <div class="lg:col-span-8 flex flex-col items-start">
-                <span class="font-mono text-[10px] text-primary uppercase tracking-widest mb-6 block">// Executive Direction</span>
+                <span class="font-mono text-[10px] text-primary uppercase tracking-widest mb-6 block">Executive Direction</span>
                 <blockquote class="font-display-lg text-2xl md:text-[34px] text-slate-deep font-semibold leading-snug mb-8 max-w-3xl">
                     "{{ quote.text }}"
                 </blockquote>
@@ -43,7 +43,7 @@ layout: "base.njk"
 
             <!-- Right Panel: CEO Profile Spec Sheet -->
             <div class="lg:col-span-4 bg-pure-white border border-outline-variant/30 p-6 rounded-sm w-full">
-                <span class="font-mono text-[10px] text-primary uppercase tracking-widest mb-4 block">// Executive Profile</span>
+                <span class="font-mono text-[10px] text-primary uppercase tracking-widest mb-4 block">Executive Profile</span>
                 <table class="w-full text-left font-mono text-[10px] uppercase tracking-wider">
                     <tbody>
                         <tr class="border-b border-outline-variant/20">
@@ -72,7 +72,7 @@ layout: "base.njk"
     <!-- Specialized Divisions Section (Staggered Grid) -->
     <section id="divisions" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-28">
         <div class="mb-20 text-center reveal">
-            <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">01 // Specialized Units</span>
+            <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">Specialized Units</span>
             <h2 class="font-headline-lg text-3xl md:text-headline-lg text-slate-deep font-bold">{{ divisions.title }}</h2>
             <p class="font-body-md text-body-md text-secondary max-w-2xl mx-auto mt-4 leading-relaxed">{{ divisions.description }}</p>
         </div>
@@ -83,7 +83,7 @@ layout: "base.njk"
                 <div>
                     <!-- Icon Indicator -->
                     <div class="flex items-center justify-between mb-8">
-                        <span class="font-mono text-[10px] text-primary uppercase tracking-wider font-bold">Unit 0{{ loop.index }} //</span>
+                        <span class="font-mono text-[10px] text-primary uppercase tracking-wider font-bold">Unit 0{{ loop.index }}</span>
                         <div class="w-10 h-10 rounded-sm bg-surface-container-low border border-outline-variant/20 flex items-center justify-center text-primary">
                             <span class="material-symbols-outlined text-[20px]">{{ div.icon }}</span>
                         </div>
@@ -117,7 +117,7 @@ layout: "base.njk"
     <!-- Meet Our Team Section (Full-Photo Editorial Directory) -->
     <section id="team" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 mt-20 pt-12 reveal">
         <div class="mb-20 text-center">
-            <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">02 // Team Directory</span>
+            <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">Team Directory</span>
             <h2 class="font-headline-lg text-3xl md:text-headline-lg text-slate-deep font-bold">{{ team.title }}</h2>
             <p class="font-body-md text-body-md text-secondary max-w-2xl mx-auto mt-4 leading-relaxed">{{ team.description }}</p>
         </div>
@@ -125,7 +125,7 @@ layout: "base.njk"
         <!-- Executive Directors Group (2 Columns Full-Photo) -->
         <div class="mb-16">
             <h3 class="font-mono text-xs uppercase tracking-widest text-slate-deep mb-8 border-b border-outline-variant/30 pb-3 flex items-center gap-2 font-bold">
-                [EX] // Executive Directors
+                Executive Directors
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {% for member in team.executives %}
@@ -154,7 +154,7 @@ layout: "base.njk"
         <!-- Management Team Group (3 Columns Full-Photo) -->
         <div>
             <h3 class="font-mono text-xs uppercase tracking-widest text-slate-deep mb-8 border-b border-outline-variant/30 pb-3 flex items-center gap-2 font-bold">
-                [MG] // Management Team
+                Management Team
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 {% for member in team.management %}

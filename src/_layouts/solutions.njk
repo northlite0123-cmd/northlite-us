@@ -19,7 +19,7 @@ layout: "base.njk"
     <!-- Solutions Switcher -->
     <section class="py-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="solutions">
         <div class="mb-16 reveal">
-            <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">01 // Engineering Specs</span>
+            <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">Engineering Specs</span>
             <h2 class="font-headline-lg text-3xl md:text-headline-lg text-slate-deep font-bold">{{ switcher.title }}</h2>
             <p class="font-body-md text-body-md text-secondary max-w-2xl mt-4 leading-relaxed">{{ switcher.description }}</p>
         </div>
@@ -66,12 +66,12 @@ layout: "base.njk"
                 {% if tab.benefits %}
                 <!-- Bottom section: Core Benefits & Features -->
                 <div>
-                    <h4 class="font-mono text-xs text-primary mb-8 tracking-widest uppercase text-left">Core Benefits &amp; Features //</h4>
+                    <h4 class="font-mono text-xs text-primary mb-8 tracking-widest uppercase text-left">Core Benefits &amp; Features</h4>
                     <div class="tech-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
                         {% for benefit in tab.benefits %}
                         <div class="tech-grid-cell flex flex-col justify-start">
                             <div class="font-mono text-[10px] text-primary uppercase tracking-widest mb-4">
-                                Benefit // {{ benefit.title }}
+                                {{ benefit.title }}
                             </div>
                             <p class="font-body-md text-xs text-secondary leading-relaxed">{{ benefit.description }}</p>
                         </div>
@@ -88,7 +88,7 @@ layout: "base.njk"
     <section class="bg-surface-container-low py-20 border-t border-b border-outline-variant/20">
         <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
             <div class="mb-16 reveal">
-                <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">02 // Specialized Programs</span>
+                <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">Specialized Programs</span>
                 <h2 class="font-headline-lg text-3xl md:text-headline-lg text-slate-deep font-bold">{{ services.title }}</h2>
                 <p class="font-body-md text-body-md text-secondary max-w-2xl mt-4 leading-relaxed">{{ services.description }}</p>
             </div>
@@ -99,7 +99,7 @@ layout: "base.njk"
                 <!-- Special Big Feature Card -->
                 <div class="tech-grid-cell lg:col-span-2 flex flex-col justify-between bg-slate-deep text-pure-white relative min-h-[400px]">
                     <div>
-                        <span class="font-mono text-[10px] text-primary-fixed uppercase tracking-widest mb-3 block">Special Operation // {{ svc.badge }}</span>
+                        <span class="font-mono text-[10px] text-primary-fixed uppercase tracking-widest mb-3 block">Special Operation: {{ svc.badge }}</span>
                         <h3 class="font-headline-md text-2xl text-pure-white mb-4 font-bold">{{ svc.title }}</h3>
                         <p class="font-body-md text-sm text-surface-variant/80 leading-relaxed mb-6">
                             {{ svc.description }}
@@ -117,7 +117,7 @@ layout: "base.njk"
                 <!-- Regular Service Card -->
                 <div class="tech-grid-cell flex flex-col justify-between">
                     <div>
-                        <span class="font-mono text-[10px] text-primary uppercase tracking-widest mb-3 block">Service //</span>
+                        <span class="font-mono text-[10px] text-primary uppercase tracking-widest mb-3 block">Service</span>
                         <h3 class="font-headline-md text-lg text-slate-deep mb-3 font-bold">{{ svc.title }}</h3>
                         <p class="font-body-md text-sm text-secondary leading-relaxed mb-6">{{ svc.description }}</p>
                     </div>
@@ -136,7 +136,7 @@ layout: "base.njk"
     <!-- Delivery Process Timeline (Flowchart matrix grid) -->
     <section class="py-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div class="mb-16 reveal">
-            <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">03 // Implementation Flow</span>
+            <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">Implementation Flow</span>
             <h2 class="font-headline-lg text-3xl md:text-headline-lg text-slate-deep font-bold">{{ timeline.title }}</h2>
             <p class="font-body-md text-body-md text-secondary max-w-2xl mt-4 leading-relaxed">{{ timeline.description }}</p>
         </div>
@@ -145,7 +145,7 @@ layout: "base.njk"
             {% for step in timeline.steps %}
             <div class="tech-grid-cell flex flex-col justify-start">
                 <div class="font-mono text-xs text-primary uppercase tracking-widest mb-4">
-                    [Step {{ step.number }}] // {{ step.title }}
+                    Step {{ step.number }}: {{ step.title }}
                 </div>
                 <p class="font-body-md text-xs text-secondary leading-relaxed">{{ step.description }}</p>
             </div>
