@@ -1,6 +1,10 @@
 ---
 layout: "contact.njk"
 title: "Contact"
+hero:
+  title: "Contact Us"
+  subtitle: "Connect with our solar engineering experts for technical due diligence, commercial PPA inquiries, or off-grid community projects."
+  image: "/assets/images/PROJECT-CONSTRUCTION.jpeg"
 header:
   tagline: "Get In Touch"
   title: "Connect With Our Solar Experts"

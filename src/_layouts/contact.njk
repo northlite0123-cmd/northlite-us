@@ -3,23 +3,35 @@ layout: "base.njk"
 ---
 <main class="pt-[72px] md:pt-[80px] bg-background">
 
-    <!-- Page Title Header -->
-    <header class="text-center mb-16 max-w-3xl mx-auto reveal pt-12">
-        <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">Contact Us</span>
-        <h1 class="font-headline-lg text-3xl md:text-headline-lg text-slate-deep mb-4 leading-tight font-bold tracking-tight">{{ header.title }}</h1>
-        <p class="font-body-lg text-body-md text-secondary leading-relaxed">{{ header.description }}</p>
-    </header>
+    <!-- Hero Section -->
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-20 reveal">
+        <div class="relative w-full h-[40vh] md:h-[48vh] rounded-sm overflow-hidden border border-outline-variant/30">
+            <img alt="Contact Us Hero Image" class="absolute inset-0 w-full h-full object-cover" src="{{ hero.image }}"/>
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-deep/95 via-slate-deep/75 to-transparent flex items-center p-8 md:p-14">
+                <div class="max-w-3xl">
+                    <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block font-bold">Contact Us</span>
+                    <h1 class="font-display-lg text-3xl md:text-4xl lg:text-[50px] text-pure-white mb-4 leading-tight font-bold tracking-tight">
+                        {{ header.title }}
+                    </h1>
+                    <p class="font-body-lg text-body-md text-secondary-fixed-dim/95 leading-relaxed">
+                        {{ header.description }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24">
+    <!-- Main Contact & Form Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24">
         
-        <!-- Left Column: Contact info & Office Locations -->
-        <div class="lg:col-span-6 flex flex-col gap-8 reveal">
+        <!-- Left Column: Direct Contact Info & Office HQ -->
+        <div class="lg:col-span-5 flex flex-col gap-8 reveal">
             
-            <!-- Main Contacts Info Card -->
-            <div class="bg-pure-white border border-outline-variant/30 p-8 rounded-sm">
-                <h2 class="font-mono text-xs text-primary uppercase tracking-widest mb-6 flex items-center gap-2 font-bold">
+            <!-- Direct Contacts Card -->
+            <div class="bg-pure-white border border-outline-variant/30 p-8 rounded-sm shadow-sm">
+                <span class="font-mono text-xs text-primary uppercase tracking-widest mb-6 block font-bold">
                     {{ direct_contact.title }}
-                </h2>
+                </span>
                 
                 <div class="space-y-4">
                     {% for item in direct_contact.list %}
@@ -38,27 +50,31 @@ layout: "base.njk"
                 </div>
             </div>
 
-            <!-- Locations Grid -->
-            <div>
-                <h3 class="font-mono text-xs text-slate-deep mb-4 uppercase tracking-widest font-bold">International Offices</h3>
-                <div class="tech-grid grid grid-cols-1 sm:grid-cols-2">
-                    {% for loc in locations %}
-                    <div class="tech-grid-cell flex flex-col gap-2">
-                        <span class="font-mono text-[10px] text-primary uppercase tracking-widest block">Location: {{ loc.title }}</span>
+            <!-- HQ Location Card -->
+            <div class="bg-pure-white border border-outline-variant/30 p-8 rounded-sm shadow-sm">
+                <span class="font-mono text-xs text-primary uppercase tracking-widest mb-4 block font-bold">International Offices</span>
+                {% for loc in locations %}
+                <div class="flex items-start gap-4 pt-2">
+                    <div class="w-10 h-10 rounded-sm bg-surface-container-low border border-outline-variant/20 flex items-center justify-center text-primary flex-shrink-0">
+                        <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                    </div>
+                    <div>
+                        <span class="font-mono text-xs text-slate-deep font-bold block mb-1">Location: {{ loc.title }}</span>
                         <p class="font-body-md text-xs text-secondary leading-relaxed">
                             {{ loc.address | safe }}
                         </p>
                     </div>
-                    {% endfor %}
                 </div>
+                {% endfor %}
             </div>
+
         </div>
 
-        <!-- Right Column: Interactive Contact Form -->
-        <div class="lg:col-span-6 flex flex-col gap-8 reveal delay-100" id="contact-form">
-            <!-- Form container -->
-            <div class="bg-pure-white border border-outline-variant/30 rounded-sm p-8 md:p-10">
-                <h2 class="font-headline-md text-xl text-slate-deep font-bold mb-2">{{ form.title }}</h2>
+        <!-- Right Column: Interactive Consultation Form -->
+        <div class="lg:col-span-7 flex flex-col gap-8 reveal delay-100" id="contact-form">
+            <div class="bg-pure-white border border-outline-variant/30 rounded-sm p-8 md:p-10 shadow-sm">
+                <span class="font-mono text-xs text-primary uppercase tracking-widest mb-2 block font-bold">Consultation</span>
+                <h2 class="font-headline-md text-2xl text-slate-deep font-bold mb-2">{{ form.title }}</h2>
                 <p class="font-body-md text-sm text-secondary mb-8 leading-relaxed">{{ form.description }}</p>
                 
                 <form class="flex flex-col gap-5" id="consultation-form" action="https://api.web3forms.com/submit" method="POST">
@@ -94,7 +110,7 @@ layout: "base.njk"
                         <label for="form-message" class="sr-only">Message details</label>
                         <textarea class="form-input resize-none h-32" id="form-message" name="message" placeholder="Tell us about your property, average utility bill, or project requirements..." rows="4"></textarea>
                     </div>
-                    <button class="w-full bg-primary text-pure-white font-mono text-xs uppercase tracking-wider py-3.5 rounded-sm hover:bg-slate-deep transition-all mt-2 flex items-center justify-center gap-2" id="form-submit-btn" type="submit">
+                    <button class="w-full bg-primary text-pure-white font-mono text-xs uppercase tracking-wider py-3.5 rounded-sm hover:bg-slate-deep transition-all mt-2 flex items-center justify-center gap-2 font-bold" id="form-submit-btn" type="submit">
                         <span>{{ form.submit_btn }}</span>
                         <span id="submit-loader" class="hidden animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"></span>
                     </button>
@@ -103,8 +119,13 @@ layout: "base.njk"
         </div>
         
         <!-- Full-width Cal.com Inline Scheduler (Associated with care@northlitesolar.com) -->
-        <div class="lg:col-span-12 bg-pure-white border border-outline-variant/30 rounded-sm p-8 md:p-12 reveal delay-200 mt-8">
-            <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">Meetings &amp; Bookings</span>
+        <div class="lg:col-span-12 bg-pure-white border border-outline-variant/30 rounded-sm p-8 md:p-12 reveal delay-200 mt-4 shadow-sm">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-8 h-8 rounded-sm bg-surface-container-low border border-outline-variant/20 flex items-center justify-center text-primary">
+                    <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </div>
+                <span class="font-mono text-xs text-primary uppercase tracking-widest block font-bold">Meetings &amp; Bookings</span>
+            </div>
             <h2 class="font-headline-md text-2xl text-slate-deep font-bold mb-2">Schedule a Technical Consultation</h2>
             <p class="font-body-md text-sm text-secondary mb-8 max-w-3xl leading-relaxed">
                 Book a direct 30-minute online calendar meeting with Mr. Frank Akasoba Adabre or our engineering design team to discuss structured finance options, project specifications, or microgrid deployments.
@@ -114,7 +135,7 @@ layout: "base.njk"
             <div id="cal-booking-embed" class="w-full border border-outline-variant/20 rounded-sm overflow-hidden bg-surface-container-low min-h-[600px]">
                 <div class="text-center py-20">
                     <p class="font-body-md text-sm text-secondary mb-4">Click below to open our schedule widget directly.</p>
-                    <a href="https://cal.com/YOUR_CAL_COM_USERNAME_HERE/30min" target="_blank" class="inline-block bg-primary text-pure-white font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm hover:bg-slate-deep transition-all">
+                    <a href="https://cal.com/YOUR_CAL_COM_USERNAME_HERE/30min" target="_blank" class="inline-block bg-primary text-pure-white font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm hover:bg-slate-deep transition-all font-bold">
                         Open Booking Page
                     </a>
                 </div>
@@ -222,5 +243,4 @@ layout: "base.njk"
             });
         })(window, document, Cal = window.Cal || {});
     </script>
-
 </main>
