@@ -4,13 +4,13 @@ layout: "base.njk"
 <main class="pt-[72px] md:pt-[80px] bg-background">
 
     <!-- Hero Image Banner -->
-    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-16 reveal">
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 reveal">
         <div class="relative w-full h-[40vh] md:h-[50vh] overflow-hidden border border-outline-variant/30 rounded-sm">
             <img alt="Solar Power Grid Hero Image" class="absolute inset-0 w-full h-full object-cover" src="{{ hero.image }}"/>
-            <div class="absolute inset-0 bg-gradient-to-r from-slate-deep/90 via-slate-deep/60 to-transparent flex items-center p-8 md:p-12">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-deep/95 via-slate-deep/70 to-transparent flex items-center p-8 md:p-12">
                 <div class="max-w-3xl">
                     <span class="font-mono text-[10px] text-primary uppercase tracking-widest mb-3 block">About NorthLite //</span>
-                    <h1 class="font-display-lg text-headline-lg-mobile md:text-[40px] lg:text-[48px] text-pure-white leading-tight font-bold tracking-tight">
+                    <h1 class="font-display-lg text-headline-lg-mobile md:text-[40px] lg:text-[52px] text-pure-white leading-tight font-bold tracking-tight">
                         {{ hero.title }}
                     </h1>
                 </div>
@@ -18,63 +18,83 @@ layout: "base.njk"
         </div>
     </section>
 
-    <!-- CEO Mission Statement & Quote (Asymmetrical Premium Layout) -->
-    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 reveal">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center max-w-5xl mx-auto border-t border-b border-outline-variant/30 py-16">
+    <!-- CEO Mission Statement & Narrative (Editorial Layout) -->
+    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-28 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start max-w-container-max mx-auto border-t border-b border-outline-variant/30 py-20">
             
-            <!-- CEO Portrait Frame -->
-            <div class="md:col-span-4 flex justify-center">
-                <div class="border border-outline-variant/30 bg-pure-white p-2.5 rounded-sm max-w-[260px] w-full shadow-[0px_4px_20px_rgba(50,64,89,0.02)]">
-                    <div class="aspect-[4/5] w-full overflow-hidden border border-outline-variant/10">
-                        <img src="/assets/images/team_ceo.png" alt="Frank Akasoba Adabre - CEO" class="w-full h-full object-cover object-top">
+            <!-- Left Panel: CEO Quote & Cursive Signature -->
+            <div class="lg:col-span-8 flex flex-col items-start">
+                <span class="font-mono text-[10px] text-primary uppercase tracking-widest mb-6 block">// Executive Direction</span>
+                <blockquote class="font-display-lg text-2xl md:text-[34px] text-slate-deep font-semibold leading-snug mb-8 max-w-3xl">
+                    "{{ quote.text }}"
+                </blockquote>
+                
+                <div class="flex items-center gap-6 mt-4">
+                    <!-- CEO Profile Thumb -->
+                    <div class="w-16 h-16 rounded-full border-2 border-primary overflow-hidden flex-shrink-0 bg-slate-100">
+                        <img src="/assets/images/team_ceo.png" alt="Frank Akasoba Adabre" class="w-full h-full object-cover object-top">
                     </div>
-                    <div class="mt-3 text-center border-t border-outline-variant/10 pt-3">
-                        <span class="font-mono text-[10px] text-primary uppercase tracking-wider block font-bold">Frank Akasoba Adabre</span>
-                        <span class="font-mono text-[9px] text-secondary uppercase tracking-wider block mt-0.5">Chief Executive Officer</span>
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-wider text-slate-deep block font-bold">{{ quote.author }}</span>
+                        <span class="font-mono text-[10px] text-secondary uppercase tracking-wider block mt-0.5">{{ quote.role }}</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Quote Text Panel -->
-            <div class="md:col-span-8 flex flex-col items-start">
-                <span class="font-mono text-[10px] text-primary uppercase tracking-widest mb-4 block">// CEO Statement</span>
-                <blockquote class="font-display-lg text-[20px] md:text-[24px] text-slate-deep italic leading-relaxed font-semibold mb-6 border-l-2 border-primary pl-6">
-                    "{{ quote.text }}"
-                </blockquote>
-                <footer class="font-mono text-xs uppercase tracking-wider text-secondary pl-6">
-                    <strong class="text-slate-deep block mb-1 font-bold">{{ quote.author }}</strong>
-                    {{ quote.role }}
-                </footer>
+            <!-- Right Panel: CEO Profile Spec Sheet -->
+            <div class="lg:col-span-4 bg-pure-white border border-outline-variant/30 p-6 rounded-sm w-full">
+                <span class="font-mono text-[10px] text-primary uppercase tracking-widest mb-4 block">// Executive Profile</span>
+                <table class="w-full text-left font-mono text-[10px] uppercase tracking-wider">
+                    <tbody>
+                        <tr class="border-b border-outline-variant/20">
+                            <td class="py-2.5 text-secondary font-semibold">Title</td>
+                            <td class="py-2.5 text-slate-deep text-right font-bold">CEO / Founder</td>
+                        </tr>
+                        <tr class="border-b border-outline-variant/20">
+                            <td class="py-2.5 text-secondary font-semibold">Experience</td>
+                            <td class="py-2.5 text-slate-deep text-right font-bold">16+ Years</td>
+                        </tr>
+                        <tr class="border-b border-outline-variant/20">
+                            <td class="py-2.5 text-secondary font-semibold">Affiliations</td>
+                            <td class="py-2.5 text-slate-deep text-right font-bold">US & Ghana</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 text-secondary font-semibold">Key Focus</td>
+                            <td class="py-2.5 text-slate-deep text-right font-bold">SPV & Clean-Tech</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
 
         </div>
     </section>
 
-    <!-- Specialized Divisions Section -->
-    <section id="divisions" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24">
-        <div class="mb-16 reveal">
-            <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">01 // Divisions</span>
+    <!-- Specialized Divisions Section (Staggered Grid) -->
+    <section id="divisions" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-28">
+        <div class="mb-20 text-center reveal">
+            <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">01 // Specialized Units</span>
             <h2 class="font-headline-lg text-3xl md:text-headline-lg text-slate-deep font-bold">{{ divisions.title }}</h2>
-            <p class="font-body-md text-body-md text-secondary max-w-2xl mt-4 leading-relaxed">{{ divisions.description }}</p>
+            <p class="font-body-md text-body-md text-secondary max-w-2xl mx-auto mt-4 leading-relaxed">{{ divisions.description }}</p>
         </div>
         
-        <div class="tech-grid grid grid-cols-1 md:grid-cols-3">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             {% for div in divisions.list %}
-            <div class="tech-grid-cell flex flex-col justify-between">
+            <div class="bg-pure-white border border-outline-variant/30 p-8 flex flex-col justify-between rounded-sm {% if loop.index == 2 %}md:translate-y-10{% endif %} transition-all duration-300 hover:border-primary">
                 <div>
-                    <!-- Division Header -->
-                    <div class="flex items-center justify-between mb-6 pb-3 border-b border-outline-variant/20">
-                        <span class="font-mono text-[10px] text-primary uppercase tracking-widest font-bold">
-                            Division // {{ div.title }}
-                        </span>
-                        <span class="material-symbols-outlined text-secondary/60 text-lg">{{ div.icon }}</span>
+                    <!-- Icon Indicator -->
+                    <div class="flex items-center justify-between mb-8">
+                        <span class="font-mono text-[10px] text-primary uppercase tracking-wider font-bold">Unit 0{{ loop.index }} //</span>
+                        <div class="w-10 h-10 rounded-sm bg-surface-container-low border border-outline-variant/20 flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined text-[20px]">{{ div.icon }}</span>
+                        </div>
                     </div>
                     
+                    <h3 class="font-display-lg text-xl text-slate-deep font-bold mb-4">{{ div.title }}</h3>
                     <p class="font-body-md text-sm text-secondary leading-relaxed mb-6">
                         {{ div.description }}
                     </p>
                     
-                    <ul class="space-y-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-deep border-t border-outline-variant/20 pt-4 mb-6">
+                    <ul class="space-y-2.5 font-mono text-[10px] uppercase tracking-wider text-slate-deep border-t border-outline-variant/20 pt-5 mb-8">
                         {% for point in div.points %}
                         <li class="flex items-center gap-2">
                             <span class="material-symbols-outlined text-primary text-xs">arrow_right</span>
@@ -85,7 +105,7 @@ layout: "base.njk"
                 </div>
                 
                 {% if div.image %}
-                <div class="aspect-[4/3] w-full border border-outline-variant/20 overflow-hidden rounded-sm mt-auto">
+                <div class="aspect-[4/3] w-full border border-outline-variant/20 overflow-hidden rounded-sm mt-auto bg-slate-50">
                     <img alt="{{ div.title }}" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" src="{{ div.image }}"/>
                 </div>
                 {% endif %}
@@ -94,72 +114,68 @@ layout: "base.njk"
         </div>
     </section>
 
-    <!-- Meet Our Team Section -->
-    <section id="team" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 reveal">
-        <div class="mb-16">
+    <!-- Meet Our Team Section (Full-Photo Editorial Directory) -->
+    <section id="team" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 mt-20 pt-12 reveal">
+        <div class="mb-20 text-center">
             <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">02 // Team Directory</span>
             <h2 class="font-headline-lg text-3xl md:text-headline-lg text-slate-deep font-bold">{{ team.title }}</h2>
-            <p class="font-body-md text-body-md text-secondary max-w-2xl mt-4 leading-relaxed">{{ team.description }}</p>
+            <p class="font-body-md text-body-md text-secondary max-w-2xl mx-auto mt-4 leading-relaxed">{{ team.description }}</p>
         </div>
         
-        <!-- Executive Directors Group -->
+        <!-- Executive Directors Group (2 Columns Full-Photo) -->
         <div class="mb-16">
             <h3 class="font-mono text-xs uppercase tracking-widest text-slate-deep mb-8 border-b border-outline-variant/30 pb-3 flex items-center gap-2 font-bold">
                 [EX] // Executive Directors
             </h3>
-            <div class="tech-grid grid grid-cols-1 md:grid-cols-2">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {% for member in team.executives %}
-                <div class="tech-grid-cell flex flex-col sm:flex-row gap-6 justify-between items-start">
-                    <div class="flex-grow">
-                        <span class="font-mono text-[10px] text-primary uppercase tracking-widest mb-2 block font-bold">{{ member.role }}</span>
-                        <h4 class="font-headline-md text-lg text-slate-deep font-bold mb-3">{{ member.name }}</h4>
-                        <p class="font-body-md text-xs text-secondary leading-relaxed mb-4">{{ member.bio }}</p>
-                        
-                        <a href="{{ member.linkedin }}" target="_blank" class="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider text-primary hover:text-slate-deep font-bold">
-                            LinkedIn Profile
-                            <span class="material-symbols-outlined text-xs">open_in_new</span>
-                        </a>
+                <div class="relative aspect-[3/4] sm:aspect-[4/3] overflow-hidden border border-outline-variant/30 rounded-sm group bg-slate-900 shadow-sm">
+                    <img src="{{ member.image }}" alt="{{ member.name }}" class="absolute inset-0 w-full h-full object-cover object-top filter grayscale contrast-[1.1] brightness-90 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-700">
+                    <!-- Hover Highlight bar -->
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left z-20"></div>
+                    <!-- Details Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-deep via-slate-deep/45 to-transparent flex flex-col justify-end p-8 z-10">
+                        <span class="font-mono text-[10px] text-primary uppercase tracking-wider block mb-1.5 font-bold">{{ member.role }}</span>
+                        <h4 class="font-display-lg text-2xl text-pure-white font-bold mb-3 tracking-tight">{{ member.name }}</h4>
+                        <!-- Slide Up Bio on Hover -->
+                        <div class="max-h-0 overflow-hidden group-hover:max-h-[140px] transition-all duration-500 ease-out opacity-0 group-hover:opacity-100">
+                            <p class="font-body-md text-xs text-secondary-fixed-dim/95 leading-relaxed mb-4 max-w-xl">{{ member.bio }}</p>
+                            <a href="{{ member.linkedin }}" target="_blank" class="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider text-primary hover:text-pure-white font-bold">
+                                LinkedIn Profile
+                                <span class="material-symbols-outlined text-xs">open_in_new</span>
+                            </a>
+                        </div>
                     </div>
-                    {% if member.image %}
-                    <div class="w-32 h-40 border border-outline-variant/20 overflow-hidden flex-shrink-0 bg-slate-50 rounded-sm">
-                        <img alt="{{ member.name }}" class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105" src="{{ member.image }}"/>
-                    </div>
-                    {% endif %}
                 </div>
                 {% endfor %}
             </div>
         </div>
 
-        <!-- Management Team Group -->
+        <!-- Management Team Group (3 Columns Full-Photo) -->
         <div>
             <h3 class="font-mono text-xs uppercase tracking-widest text-slate-deep mb-8 border-b border-outline-variant/30 pb-3 flex items-center gap-2 font-bold">
                 [MG] // Management Team
             </h3>
-            <div class="tech-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 {% for member in team.management %}
-                <div class="tech-grid-cell flex flex-col justify-between">
-                    <div>
-                        <!-- Profile Header -->
-                        <div class="flex gap-4 items-start mb-4 pb-3 border-b border-outline-variant/10">
-                            {% if member.image %}
-                            <div class="w-16 h-16 border border-outline-variant/20 overflow-hidden flex-shrink-0 rounded-sm">
-                                <img alt="{{ member.name }}" class="w-full h-full object-cover object-top" src="{{ member.image }}"/>
-                            </div>
-                            {% endif %}
-                            <div class="flex-grow min-w-0">
-                                <span class="font-mono text-[9px] text-primary uppercase tracking-widest block font-bold truncate">{{ member.role }}</span>
-                                <h4 class="font-headline-md text-base text-slate-deep font-bold leading-tight mt-1 truncate">{{ member.name }}</h4>
-                                
-                                <a href="{{ member.linkedin }}" target="_blank" class="inline-flex items-center gap-1 font-mono text-[8px] uppercase tracking-wider text-primary hover:text-slate-deep font-bold mt-2">
-                                    LinkedIn
-                                    <span class="material-symbols-outlined text-[10px]">open_in_new</span>
-                                </a>
-                            </div>
+                <div class="relative aspect-[3/4] overflow-hidden border border-outline-variant/30 rounded-sm group bg-slate-900 shadow-sm">
+                    {% if member.image %}
+                    <img src="{{ member.image }}" alt="{{ member.name }}" class="absolute inset-0 w-full h-full object-cover object-top filter grayscale contrast-[1.1] brightness-90 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-700">
+                    {% endif %}
+                    <!-- Hover Highlight bar -->
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left z-20"></div>
+                    <!-- Details Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-deep via-slate-deep/45 to-transparent flex flex-col justify-end p-6 z-10">
+                        <span class="font-mono text-[9px] text-primary uppercase tracking-wider block mb-1 font-bold">{{ member.role }}</span>
+                        <h4 class="font-display-lg text-lg text-pure-white font-bold mb-2 tracking-tight">{{ member.name }}</h4>
+                        <!-- Slide Up Bio on Hover -->
+                        <div class="max-h-0 overflow-hidden group-hover:max-h-[140px] transition-all duration-500 ease-out opacity-0 group-hover:opacity-100">
+                            <p class="font-body-md text-[11px] text-secondary-fixed-dim/95 leading-relaxed mb-3">{{ member.bio }}</p>
+                            <a href="{{ member.linkedin }}" target="_blank" class="inline-flex items-center gap-1 font-mono text-[8px] uppercase tracking-wider text-primary hover:text-pure-white font-bold">
+                                LinkedIn
+                                <span class="material-symbols-outlined text-[10px]">open_in_new</span>
+                            </a>
                         </div>
-                        
-                        <p class="font-body-md text-xs text-secondary leading-relaxed">
-                            {{ member.bio }}
-                        </p>
                     </div>
                 </div>
                 {% endfor %}
