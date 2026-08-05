@@ -29,3 +29,8 @@ impeccable/
 
 # Build folder
 _site/
+
+# Environment Variables
+.env
+.env.local
+.env.*.local

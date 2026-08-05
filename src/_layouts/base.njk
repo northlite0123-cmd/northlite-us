@@ -414,7 +414,7 @@
     <!-- HubSpot Tracking & Live Chat Integration (Associated with care@northlitesolar.com) -->
     <script type="text/javascript">
         (function() {
-            var portalId = "YOUR_HUBSPOT_PORTAL_ID"; // Replace with your real HubSpot Portal ID (associated with care@northlitesolar.com)
+            var portalId = "{{ env.HUBSPOT_PORTAL_ID }}";
             if (portalId && portalId !== "YOUR_HUBSPOT_PORTAL_ID") {
                 var s = document.createElement("script");
                 s.type = "text/javascript";

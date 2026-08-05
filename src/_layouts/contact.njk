@@ -79,7 +79,7 @@ layout: "base.njk"
                 
                 <form class="flex flex-col gap-5" id="consultation-form" action="https://api.web3forms.com/submit" method="POST">
                     <!-- Web3Forms Config (Registered under care@northlitesolar.com) -->
-                    <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY_HERE">
+                    <input type="hidden" name="access_key" value="{{ env.WEB3FORMS_ACCESS_KEY }}">
                     <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
                     
                     <div>
@@ -135,7 +135,7 @@ layout: "base.njk"
             <div id="cal-booking-embed" class="w-full border border-outline-variant/20 rounded-sm overflow-hidden bg-surface-container-low min-h-[600px]">
                 <div class="text-center py-20">
                     <p class="font-body-md text-sm text-secondary mb-4">Click below to open our schedule widget directly.</p>
-                    <a href="https://cal.com/YOUR_CAL_COM_USERNAME_HERE/30min" target="_blank" class="inline-block bg-primary text-pure-white font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm hover:bg-slate-deep transition-all font-bold">
+                    <a href="https://cal.com/{{ env.CAL_COM_USERNAME }}/30min" target="_blank" class="inline-block bg-primary text-pure-white font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm hover:bg-slate-deep transition-all font-bold">
                         Open Booking Page
                     </a>
                 </div>
@@ -228,7 +228,7 @@ layout: "base.njk"
                     // Set your real link in place of 'YOUR_CAL_COM_USERNAME_HERE/30min' (associated with care@northlitesolar.com)
                     cal("inline", {
                         elementOrSelector: "#cal-booking-embed",
-                        calLink: "YOUR_CAL_COM_USERNAME_HERE/30min",
+                        calLink: "{{ env.CAL_COM_USERNAME }}/30min",
                         layout: "month_view",
                         config: {
                             theme: "light",
