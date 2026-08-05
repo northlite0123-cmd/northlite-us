@@ -52,7 +52,7 @@ layout: "base.njk"
 
             <!-- HQ Location Card -->
             <div class="bg-pure-white border border-outline-variant/30 p-8 rounded-sm shadow-sm">
-                <span class="font-mono text-xs text-primary uppercase tracking-widest mb-4 block font-bold">International Offices</span>
+                <span class="font-mono text-xs text-primary uppercase tracking-widest mb-4 block font-bold">United States HQ</span>
                 {% for loc in locations %}
                 <div class="flex items-start gap-4 pt-2">
                     <div class="w-10 h-10 rounded-sm bg-surface-container-low border border-outline-variant/20 flex items-center justify-center text-primary flex-shrink-0">
@@ -70,7 +70,7 @@ layout: "base.njk"
 
         </div>
 
-        <!-- Right Column: Interactive Consultation Form -->
+        <!-- Right Column: Interactive Consultation Form (All Fields Required) -->
         <div class="lg:col-span-7 flex flex-col gap-8 reveal delay-100" id="contact-form">
             <div class="bg-pure-white border border-outline-variant/30 rounded-sm p-8 md:p-10 shadow-sm">
                 <span class="font-mono text-xs text-primary uppercase tracking-widest mb-2 block font-bold">Consultation</span>
@@ -84,31 +84,31 @@ layout: "base.njk"
                     
                     <div>
                         <label for="form-name" class="sr-only">Full Name</label>
-                        <input class="form-input" id="form-name" name="name" placeholder="Full Name" type="text" required/>
+                        <input class="form-input" id="form-name" name="name" placeholder="Full Name *" type="text" required/>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="form-email" class="sr-only">Email Address</label>
-                            <input class="form-input" id="form-email" name="email" placeholder="Email Address" type="email" required/>
+                            <input class="form-input" id="form-email" name="email" placeholder="Email Address *" type="email" required/>
                         </div>
                         <div>
                             <label for="form-phone" class="sr-only">Phone Number</label>
-                            <input class="form-input" id="form-phone" name="phone" placeholder="Phone Number" type="tel" required/>
+                            <input class="form-input" id="form-phone" name="phone" placeholder="Phone Number *" type="tel" required/>
                         </div>
                     </div>
                     <div>
                         <label for="form-interest" class="sr-only">Primary Interest</label>
                         <select class="form-input text-secondary appearance-none cursor-pointer bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23515f79%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[position:right_1rem_center] bg-[length:1.2em_1.2em]" id="form-interest" name="interest" required>
-                            <option value="" disabled selected>Primary Interest</option>
+                            <option value="" disabled selected>Primary Interest *</option>
                             <option value="residential">Residential Solar Solutions</option>
-                            <option value="commercial">Commercial Solar Plants</option>
+                            <option value="commercial">Commercial &amp; Industrial Solar</option>
                             <option value="maintenance">Operations &amp; Maintenance (O&amp;M)</option>
                             <option value="advisory">Consulting &amp; Advisory</option>
                         </select>
                     </div>
                     <div>
                         <label for="form-message" class="sr-only">Message details</label>
-                        <textarea class="form-input resize-none h-32" id="form-message" name="message" placeholder="Tell us about your property, average utility bill, or project requirements..." rows="4"></textarea>
+                        <textarea class="form-input resize-none h-32" id="form-message" name="message" placeholder="Tell us about your property, average utility bill, or project requirements... *" rows="4" required></textarea>
                     </div>
                     <button class="w-full bg-primary text-pure-white font-mono text-xs uppercase tracking-wider py-3.5 rounded-sm hover:bg-slate-deep transition-all mt-2 flex items-center justify-center gap-2 font-bold" id="form-submit-btn" type="submit">
                         <span>{{ form.submit_btn }}</span>
@@ -117,48 +117,16 @@ layout: "base.njk"
                 </form>
             </div>
         </div>
-        
-        <!-- Full-width Cal.com Inline Scheduler (Associated with care@northlitesolar.com) -->
-        <div class="lg:col-span-12 bg-pure-white border border-outline-variant/30 rounded-sm p-8 md:p-12 reveal delay-200 mt-4 shadow-sm">
-            <div class="flex items-center gap-3 mb-2">
-                <div class="w-8 h-8 rounded-sm bg-surface-container-low border border-outline-variant/20 flex items-center justify-center text-primary">
-                    <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                </div>
-                <span class="font-mono text-xs text-primary uppercase tracking-widest block font-bold">Meetings &amp; Bookings</span>
-            </div>
-            <h2 class="font-headline-md text-2xl text-slate-deep font-bold mb-2">Schedule a Technical Consultation</h2>
-            <p class="font-body-md text-sm text-secondary mb-8 max-w-3xl leading-relaxed">
-                Book a direct 30-minute online calendar meeting with Mr. Frank Akasoba Adabre or our engineering design team to discuss structured finance options, project specifications, or microgrid deployments.
-            </p>
-            
-            <!-- Cal.com embed container -->
-            <div id="cal-booking-embed" class="w-full border border-outline-variant/20 rounded-sm overflow-hidden bg-surface-container-low min-h-[600px]">
-                <div class="text-center py-20">
-                    <p class="font-body-md text-sm text-secondary mb-4">Click below to open our schedule widget directly.</p>
-                    <a href="https://cal.com/{{ env.CAL_COM_USERNAME }}/30min" target="_blank" class="inline-block bg-primary text-pure-white font-mono text-xs uppercase tracking-wider px-6 py-3.5 rounded-sm hover:bg-slate-deep transition-all font-bold">
-                        Open Booking Page
-                    </a>
-                </div>
-            </div>
-        </div>
 
     </div>
 
-    <!-- Integrations Script Section -->
+    <!-- Web3Forms AJAX Submission Handler Script -->
     <script type="text/javascript">
-        // 1. Web3Forms AJAX submission handler
         document.getElementById('consultation-form').addEventListener('submit', function(e) {
             e.preventDefault();
             const form = e.target;
             const submitBtn = document.getElementById('form-submit-btn');
             const submitLoader = document.getElementById('submit-loader');
-            
-            // Check if key is configured
-            const keyInput = form.querySelector('input[name="access_key"]');
-            if (keyInput.value === 'YOUR_WEB3FORMS_ACCESS_KEY_HERE') {
-                alert('Form Integration: Please configure your Web3Forms access key (associated with care@northlitesolar.com) first.');
-                return;
-            }
 
             submitBtn.disabled = true;
             submitLoader.classList.remove('hidden');
@@ -184,12 +152,12 @@ layout: "base.njk"
                             <svg class="w-12 h-12 text-primary mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             <h3 class="font-headline-md text-xl text-slate-deep font-bold mb-2">Message Sent</h3>
                             <p class="font-body-md text-sm text-secondary leading-relaxed max-w-md mx-auto">
-                                Thank you for contacting NorthLite Solar. Your request has been recorded. Our team will review the details and respond within 24 hours.
+                                Thank you for contacting NorthLite. Your request has been recorded. Our USA team will review the details and respond within 24 hours.
                             </p>
                         </div>
                     `;
                 } else {
-                    alert(res.message || "Submission failed. Please check the access key.");
+                    alert(res.message || "Submission failed. Please try again.");
                     resetSubmitButton();
                 }
             })
@@ -205,42 +173,5 @@ layout: "base.njk"
                 submitBtn.querySelector('span').textContent = '{{ form.submit_btn }}';
             }
         });
-
-        // 2. Cal.com embed initialization
-        (function (C, A, L) {
-            _hex = function (x) { return ('0' + x.toString(16)).slice(-2) };
-            _rgb = function (r, g, b) { return '#' + _hex(r) + _hex(g) + _hex(b) };
-            _rgba = function (r, g, b, a) { return _rgb(r, g, b) + _hex(Math.round(a * 255)) };
-            L.y = { config: {} };
-            L.y.config.styles = { branding: { brandColor: "#C28A00" } };
-            L.y.config.ui = { theme: "light" };
-            L.y.config.element = C;
-            C.addEventListener("DOMContentLoaded", function () {
-                var s = A.createElement("script");
-                s.type = "text/javascript";
-                s.src = "https://embed.cal.com/embed/embed.js";
-                A.head.appendChild(s);
-                s.onload = function () {
-                    var cal = L.y.cal = function () { cal.q = cal.q || []; cal.q.push(arguments) };
-                    cal("init", L.y.config);
-                    
-                    // Replace fallback placeholder link and load inline
-                    // Set your real link in place of 'YOUR_CAL_COM_USERNAME_HERE/30min' (associated with care@northlitesolar.com)
-                    cal("inline", {
-                        elementOrSelector: "#cal-booking-embed",
-                        calLink: "{{ env.CAL_COM_USERNAME }}/30min",
-                        layout: "month_view",
-                        config: {
-                            theme: "light",
-                            styles: {
-                                branding: {
-                                    brandColor: "#C28A00"
-                                }
-                            }
-                        }
-                    });
-                };
-            });
-        })(window, document, Cal = window.Cal || {});
     </script>
 </main>

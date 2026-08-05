@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>{{ title | default("NorthLite Solar - High-Performance Solar Infrastructure") }}</title>
-    <meta name="description" content="{{ description | default('NorthLite Solar delivers premium commercial and residential solar solutions. Empowering developments with resilient solar infrastructure.') }}"/>
+    <title>{{ title | default("NorthLite - High-Performance Solar Infrastructure") }}</title>
+    <meta name="description" content="{{ description | default('NorthLite delivers premium commercial and residential solar solutions across the United States. Empowering developments with resilient solar infrastructure.') }}"/>
     
     <!-- Favicon and App Icons -->
     <link rel="icon" href="/assets/images/cropped-site-icon-scaled-1-32x32.png" sizes="32x32" />
@@ -23,142 +23,87 @@
     <link href="/assets/css/style.css" rel="stylesheet"/>
     
     <!-- Tailwind Config -->
-    <script id="tailwind-config">
+    <script>
         tailwind.config = {
-            darkMode: "class",
             theme: {
                 extend: {
-                    "colors": {
-                        "secondary-fixed": "#d6e3ff",
-                        "on-tertiary-fixed": "#001b3d",
-                        "on-primary-fixed-variant": "#926300",
-                        "tertiary-fixed-dim": "#a8c8ff",
-                        "primary-fixed": "#ffdf9f",
-                        "inverse-primary": "#f9bd22",
-                        "on-surface": "#191c1e",
-                        "surface-tint": "#C28A00",
-                        "primary-container": "#1E293B",
-                        "on-tertiary-container": "#0053a1",
-                        "on-secondary": "#ffffff",
-                        "on-surface-variant": "#4f4633",
-                        "surface-container-high": "#eceef0",
-                        "eco-growth": "#10B981",
-                        "slate-deep": "#1E293B",
-                        "on-error-container": "#93000a",
-                        "secondary-fixed-dim": "#b8c7e5",
-                        "tertiary": "#005eb5",
-                        "surface-container-lowest": "#ffffff",
-                        "primary": "#C28A00",
-                        "surface-container-low": "#F4F2EE",
-                        "background": "#FDFBF7",
-                        "on-primary-container": "#FDFBF7",
-                        "secondary": "#5C6370",
-                        "surface-variant": "#E6E2DA",
-                        "primary-fixed-dim": "#f9bd22",
-                        "surface": "#FDFBF7",
-                        "secondary-container": "#d2e0ff",
-                        "outline-variant": "#E6E2DA",
-                        "on-tertiary-fixed-variant": "#00468a",
-                        "inverse-surface": "#2d3133",
-                        "on-tertiary": "#ffffff",
-                        "on-primary-fixed": "#3d2b00",
-                        "outline": "#817661",
-                        "error-container": "#ffdad6",
-                        "on-secondary-fixed-variant": "#394760",
-                        "surface-container-highest": "#E6E2DA",
-                        "on-primary": "#ffffff",
-                        "tertiary-container": "#abc9ff",
-                        "surface-dim": "#d8dadc",
-                        "tertiary-fixed": "#d6e3ff",
-                        "surface-container": "#E6E2DA",
-                        "on-secondary-fixed": "#0c1c33",
-                        "inverse-on-surface": "#eff1f3",
-                        "solar-energy": "#C28A00",
-                        "on-secondary-container": "#55637e",
-                        "on-background": "#1E293B",
-                        "error": "#ba1a1a",
-                        "pure-white": "#FFFFFF",
-                        "on-error": "#ffffff",
-                        "surface-bright": "#FDFBF7"
+                    colors: {
+                        'primary': '#C28A00',
+                        'primary-container': '#E8A300',
+                        'primary-fixed': '#FFB800',
+                        'secondary': '#5C6370',
+                        'secondary-container': '#475569',
+                        'slate-deep': '#0F172A',
+                        'surface': '#FFFFFF',
+                        'surface-container-low': '#F8FAFC',
+                        'surface-variant': '#CBD5E1',
+                        'outline': '#64748B',
+                        'outline-variant': '#CBD5E1',
+                        'pure-white': '#FFFFFF',
+                        'background': '#FAFBFD',
+                        'tertiary': '#0EA5E9',
+                        'eco-growth': '#10B981',
+                        'error': '#EF4444'
                     },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
+                    spacing: {
+                        'margin-desktop': '3.5rem',
+                        'margin-mobile': '1.25rem',
+                        'gutter': '2rem',
+                        'section-gap': '5rem',
+                        'container-max': '1340px'
                     },
-                    "spacing": {
-                        "section-gap": "120px",
-                        "gutter": "24px",
-                        "margin-desktop": "48px",
-                        "margin-mobile": "16px",
-                        "base": "8px",
-                        "container-max": "1280px"
-                    },
-                    "fontFamily": {
-                        "label-caps": ["Inter", "sans-serif"],
-                        "headline-md": ["Plus Jakarta Sans", "sans-serif"],
-                        "button": ["Inter", "sans-serif"],
-                        "body-md": ["Inter", "sans-serif"],
-                        "body-lg": ["Inter", "sans-serif"],
-                        "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
-                        "display-lg": ["Plus Jakarta Sans", "sans-serif"],
-                        "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
-                        "mono": ["Inter", "sans-serif"]
-                    },
-                    "typography": {
-                        "DEFAULT": {
-                            "css": {
-                                "color": "#5C6370",
-                                "h1": { "fontFamily": "Plus Jakarta Sans, sans-serif", "color": "#1E293B" },
-                                "h2": { "fontFamily": "Plus Jakarta Sans, sans-serif", "color": "#1E293B" },
-                                "h3": { "fontFamily": "Plus Jakarta Sans, sans-serif", "color": "#1E293B" },
-                                "h4": { "fontFamily": "Plus Jakarta Sans, sans-serif", "color": "#1E293B" },
-                                "p": { "fontFamily": "Inter, sans-serif" },
-                                "a": { "color": "#C28A00", "&:hover": { "color": "#C28A00" } }
-                            }
-                        }
-                    },
-                    "fontSize": {
-                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
-                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
-                        "button": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
-                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
-                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
-                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                        "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    fontFamily: {
+                        'display-lg': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'headline-lg': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'headline-md': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'body-lg': ['Inter', 'sans-serif'],
+                        'body-md': ['Inter', 'sans-serif'],
+                        'button': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'mono': ['Consolas', 'Monaco', 'monospace']
                     }
                 }
             }
         }
     </script>
-    
-    <!-- Netlify Identity Widget -->
+
+    <!-- Netlify Identity Widget for secure Admin access -->
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
-<body class="bg-background text-on-surface font-body-md antialiased {% if transparent_header %}has-transparent-header{% endif %}">
+<body class="bg-background text-slate-deep antialiased font-body-md flex flex-col min-h-screen">
 
-    <div id="scroll-progress"></div>
-    <!-- TopNavBar (Shared Component) -->
-    <header id="site-header" class="fixed top-0 w-full z-50 transition-all duration-300 py-4 border-b border-surface-variant/30 bg-background/90 backdrop-blur-md">
-        <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-            <!-- Mobile Menu Toggle -->
-            <button aria-label="Open Navigation Menu" class="lg:hidden transition-colors flex items-center justify-center p-1" id="drawer-open-btn">
-                <span class="material-symbols-outlined text-[28px]">menu</span>
-            </button>
+    <!-- Top Status / Announcement Bar -->
+    <div class="bg-slate-deep text-surface-variant text-xs py-2 px-margin-mobile md:px-margin-desktop border-b border-outline-variant/10">
+        <div class="max-w-container-max mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-eco-growth animate-pulse"></span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-surface-variant/90">USA Operations &amp; Commercial Clean Energy Projects</span>
+            </div>
+            <div class="flex items-center gap-6 text-[11px] font-mono">
+                <a href="mailto:care@northlitesolar.com" class="hover:text-primary transition-colors">care@northlitesolar.com</a>
+                <span class="text-outline-variant/30">|</span>
+                <a href="tel:+12403519922" class="hover:text-primary transition-colors">+1 240 351 9922</a>
+            </div>
+        </div>
+    </div>
 
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-pure-white/95 backdrop-blur-md border-b border-outline-variant/20 transition-all duration-300" id="main-header">
+        <nav class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-[72px] md:h-[80px] flex items-center justify-between">
+            
             <!-- Brand Logo -->
-            <a href="/" class="flex items-center">
-                <img alt="NorthLite Solar Logo" class="brand-logo-light h-9 md:h-10 w-auto transition-all duration-300" src="/assets/images/logo-dark.png"/>
-                <img alt="NorthLite Solar Logo" class="brand-logo-dark h-9 md:h-10 w-auto transition-all duration-300" src="/assets/images/logo-dark.png"/>
+            <a class="flex items-center gap-3 group" href="/">
+                <img alt="NorthLite Logo" class="brand-logo-light h-9 md:h-10 w-auto transition-all duration-300" src="/assets/images/logo-dark.png"/>
+                <img alt="NorthLite Logo" class="brand-logo-dark h-9 md:h-10 w-auto transition-all duration-300" src="/assets/images/logo-dark.png"/>
             </a>
 
             <!-- Desktop Links -->
-            <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8">
-                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if page.url == '/' %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/">Home</a>
-                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if '/about' in page.url %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/about">About</a>
-                
+            <div class="hidden lg:flex items-center space-x-8">
+                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if page.url == '/' %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/">
+                    Home
+                </a>
+                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if page.url == '/about/' %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/about">
+                    About
+                </a>
                 <div class="relative group">
                     <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if '/solutions' in page.url %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %} flex items-center gap-1" href="/solutions">
                         <span>Solutions</span>
@@ -166,110 +111,116 @@
                     </a>
                     <div class="absolute left-0 mt-2 w-56 bg-surface shadow-md rounded-sm opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 border border-surface-variant">
                         <a href="/solutions?tab=on-grid" class="block px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-secondary hover:bg-surface-container-low hover:text-primary transition-colors">On-Grid Systems</a>
-                        <a href="/solutions?tab=off-grid" class="block px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-secondary hover:bg-surface-container-low hover:text-primary transition-colors border-t border-surface-variant/30">Off-Grid Systems</a>
-                        <a href="/solutions?tab=zero-invest" class="block px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-secondary hover:bg-surface-container-low hover:text-primary transition-colors border-t border-surface-variant/30">Zero Investment</a>
-                        <a href="/solutions?tab=commercial" class="block px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-secondary hover:bg-surface-container-low hover:text-primary transition-colors border-t border-surface-variant/30 border-b">Commercial Scale</a>
+                        <a href="/solutions?tab=off-grid" class="block px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-secondary hover:bg-surface-container-low hover:text-primary transition-colors">Off-Grid Systems</a>
+                        <a href="/solutions?tab=zero-invest" class="block px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-secondary hover:bg-surface-container-low hover:text-primary transition-colors">Zero Investment (PPA)</a>
+                        <a href="/solutions?tab=commercial" class="block px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-secondary hover:bg-surface-container-low hover:text-primary transition-colors">Commercial Scale</a>
                     </div>
                 </div>
+                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if page.url == '/impact/' %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/impact">
+                    Impact
+                </a>
+                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if page.url == '/foundation/' %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/foundation">
+                    Foundation
+                </a>
+                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if page.url == '/events/' %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/events">
+                    Events
+                </a>
+                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if page.url == '/news/' %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/news">
+                    News
+                </a>
+            </div>
 
-                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if '/impact' in page.url %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/impact">Impact</a>
-                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if '/foundation' in page.url %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/foundation">Foundation</a>
-                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if '/events' in page.url %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/events">Events</a>
-                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if '/news' in page.url %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/news">News</a>
-                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if '/contact' in page.url %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/contact">Contact</a>
-            </nav>
+            <!-- CTA Header Action -->
+            <div class="hidden lg:flex items-center space-x-3">
+                <a class="bg-primary text-pure-white font-mono text-xs uppercase tracking-wider px-5 py-2.5 rounded-sm hover:bg-slate-deep transition-all duration-300 font-bold border border-primary" href="/donate">
+                    Donate
+                </a>
+                <a class="border border-slate-deep text-slate-deep hover:bg-slate-deep hover:text-pure-white font-mono text-xs uppercase tracking-wider px-5 py-2.5 rounded-sm transition-all duration-300 font-bold" href="/contact">
+                    Contact Us
+                </a>
+            </div>
 
-            <!-- CTA Quote Button -->
-            <a href="/contact#contact-form" class="bg-primary text-pure-white font-mono text-xs uppercase tracking-wider px-4 py-2 md:px-5 md:py-2.5 rounded-sm hover:bg-slate-deep active:scale-98 transition-all text-center whitespace-nowrap border border-primary">
-                Get a Quote
-            </a>
-        </div>
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Mobile Menu" class="lg:hidden text-slate-deep hover:text-primary p-2 focus:outline-none">
+                <span class="material-symbols-outlined text-[28px]">menu</span>
+            </button>
+        </nav>
     </header>
 
-    <!-- Navigation Drawer Overlay (Mobile Menu) -->
-    <div hidden class="fixed inset-0 bg-slate-deep/50 backdrop-blur-sm z-[59] opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" id="drawer-overlay"></div>
-    
-    <!-- Navigation Drawer (Mobile) -->
-    <div hidden class="fixed left-0 top-0 h-full w-80 rounded-r-2xl z-[60] bg-surface shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col p-6 lg:hidden overflow-y-auto" id="nav-drawer">
-        <div class="flex justify-between items-center mb-8 border-b border-outline-variant/20 pb-4">
-            <img alt="NorthLite Solar" class="h-8 w-auto" src="/assets/images/logo-dark.png"/>
-            <button aria-label="Close Navigation Menu" class="text-secondary hover:bg-surface-container-high rounded-full p-2 transition-colors flex items-center justify-center" id="drawer-close-btn">
-                <span class="material-symbols-outlined">close</span>
-            </button>
-        </div>
-        
-        <nav class="flex flex-col gap-2 mb-6">
-            <a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-colors drawer-link-stagger {% if page.url == '/' %}bg-primary-container/20 text-primary font-bold{% else %}text-secondary hover:bg-surface-container{% endif %}" href="/">
-                <span class="material-symbols-outlined">home</span>
-                <span class="font-button text-button">Home</span>
-            </a>
-            <a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-colors drawer-link-stagger {% if '/about' in page.url %}bg-primary-container/20 text-primary font-bold{% else %}text-secondary hover:bg-surface-container{% endif %}" href="/about">
-                <span class="material-symbols-outlined">group</span>
-                <span class="font-button text-button">About Us</span>
-            </a>
-            <a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-colors drawer-link-stagger {% if '/solutions' in page.url %}bg-primary-container/20 text-primary font-bold{% else %}text-secondary hover:bg-surface-container{% endif %}" href="/solutions">
-                <span class="material-symbols-outlined">schema</span>
-                <span class="font-button text-button">Solutions</span>
-            </a>
-            <a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-colors drawer-link-stagger {% if '/impact' in page.url %}bg-primary-container/20 text-primary font-bold{% else %}text-secondary hover:bg-surface-container{% endif %}" href="/impact">
-                <span class="material-symbols-outlined">public</span>
-                <span class="font-button text-button">Impact</span>
-            </a>
-            <a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-colors drawer-link-stagger {% if '/foundation' in page.url %}bg-primary-container/20 text-primary font-bold{% else %}text-secondary hover:bg-surface-container{% endif %}" href="/foundation">
-                <span class="material-symbols-outlined">volunteer_activism</span>
-                <span class="font-button text-button">Foundation</span>
-            </a>
-            <a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-colors drawer-link-stagger {% if '/events' in page.url %}bg-primary-container/20 text-primary font-bold{% else %}text-secondary hover:bg-surface-container{% endif %}" href="/events">
-                <span class="material-symbols-outlined">event</span>
-                <span class="font-button text-button">Events</span>
-            </a>
-            <a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-colors drawer-link-stagger {% if '/news' in page.url %}bg-primary-container/20 text-primary font-bold{% else %}text-secondary hover:bg-surface-container{% endif %}" href="/news">
-                <span class="material-symbols-outlined">article</span>
-                <span class="font-button text-button">News & Insights</span>
-            </a>
-            <a class="flex items-center gap-4 px-4 py-3 rounded-xl transition-colors drawer-link-stagger {% if '/contact' in page.url %}bg-primary-container/20 text-primary font-bold{% else %}text-secondary hover:bg-surface-container{% endif %}" href="/contact">
-                <span class="material-symbols-outlined">chat</span>
-                <span class="font-button text-button">Contact</span>
-            </a>
-        </nav>
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobile-drawer" class="fixed inset-0 bg-slate-deep/80 backdrop-blur-sm z-50 opacity-0 invisible transition-all duration-300 lg:hidden">
+        <div class="absolute right-0 top-0 bottom-0 w-4/5 max-w-sm bg-pure-white p-6 shadow-xl flex flex-col justify-between overflow-y-auto">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-outline-variant/20 mb-6">
+                    <img alt="NorthLite" class="h-8 w-auto" src="/assets/images/logo-dark.png"/>
+                    <button id="close-drawer-btn" class="text-secondary hover:text-slate-deep p-1">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                
+                <div class="flex flex-col space-y-4 font-mono text-sm uppercase tracking-wider">
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary flex items-center gap-3" href="/">
+                        <span class="material-symbols-outlined">home</span>
+                        <span>Home</span>
+                    </a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary flex items-center gap-3" href="/about">
+                        <span class="material-symbols-outlined">group</span>
+                        <span>About Us</span>
+                    </a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary flex items-center gap-3" href="/solutions">
+                        <span class="material-symbols-outlined">schema</span>
+                        <span>Solutions</span>
+                    </a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary flex items-center gap-3" href="/impact">
+                        <span class="material-symbols-outlined">public</span>
+                        <span>Impact</span>
+                    </a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary flex items-center gap-3" href="/foundation">
+                        <span class="material-symbols-outlined">volunteer_activism</span>
+                        <span>Foundation</span>
+                    </a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary flex items-center gap-3" href="/events">
+                        <span class="material-symbols-outlined">event</span>
+                        <span>Events</span>
+                    </a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary flex items-center gap-3" href="/news">
+                        <span class="material-symbols-outlined">article</span>
+                        <span>News</span>
+                    </a>
+                    <a class="py-2 border-b border-outline-variant/10 text-primary font-bold flex items-center gap-3" href="/donate">
+                        <span class="material-symbols-outlined">favorite</span>
+                        <span>Donate</span>
+                    </a>
+                    <a class="py-2 text-primary font-bold flex items-center gap-3" href="/contact">
+                        <span class="material-symbols-outlined">chat</span>
+                        <span>Contact Us</span>
+                    </a>
+                </div>
+            </div>
 
-        <div class="border-t border-outline-variant/20 pt-6">
-            <h4 class="font-label-caps text-label-caps text-secondary mb-4 uppercase tracking-wider">SOLUTIONS QUICK LINKS</h4>
-            <div class="flex flex-col gap-2">
-                <a class="flex items-center gap-3 px-4 py-2 rounded-lg text-secondary hover:bg-surface-container text-sm" href="/solutions?tab=on-grid">
-                    <span class="material-symbols-outlined text-[18px]">sync</span>
-                    <span>On-Grid Systems</span>
-                </a>
-                <a class="flex items-center gap-3 px-4 py-2 rounded-lg text-secondary hover:bg-surface-container text-sm" href="/solutions?tab=off-grid">
-                    <span class="material-symbols-outlined text-[18px]">power_off</span>
-                    <span>Off-Grid Systems</span>
-                </a>
-                <a class="flex items-center gap-3 px-4 py-2 rounded-lg text-secondary hover:bg-surface-container text-sm" href="/solutions?tab=zero-invest">
-                    <span class="material-symbols-outlined text-[18px]">payments</span>
-                    <span>Zero Investment (PPA)</span>
-                </a>
-                <a class="flex items-center gap-3 px-4 py-2 rounded-lg text-secondary hover:bg-surface-container text-sm" href="/solutions?tab=commercial">
-                    <span class="material-symbols-outlined text-[18px]">business</span>
-                    <span>Commercial Scale</span>
+            <div class="pt-6 border-t border-outline-variant/20">
+                <a class="w-full bg-primary text-pure-white font-mono text-xs uppercase tracking-wider py-3 rounded-sm text-center font-bold block" href="/contact">
+                    Request Consultation
                 </a>
             </div>
         </div>
     </div>
 
-    <main>
+    <!-- Main Content Container -->
+    <main class="flex-grow">
         {{ content | safe }}
     </main>
 
     <!-- Footer (Shared Component) -->
-    <footer class="relative w-full py-section-gap bg-gradient-to-b from-[#1e293b] via-[#151d2a] to-[#0f172a] text-pure-white mt-auto border-t border-outline-variant/10 before:absolute before:top-0 before:left-0 before:right-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-primary-container/30 before:to-transparent">
+    <footer class="relative w-full py-section-gap bg-gradient-to-b from-[#1e293b] via-[#151d2a] to-[#0f172a] text-pure-white mt-auto border-t border-outline-variant/10">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-16">
             <!-- Column 1: Brand Profile -->
             <div class="flex flex-col items-start">
-                <img alt="NorthLite Solar" class="h-10 w-auto mb-6 brightness-0 invert transition-transform duration-300 hover:scale-105" src="/assets/images/logo.png"/>
+                <img alt="NorthLite Logo" class="h-10 w-auto mb-6 brightness-0 invert transition-transform duration-300 hover:scale-105" src="/assets/images/logo.png"/>
                 <p class="font-body-md text-body-md text-surface-variant/80 max-w-xs mb-6 leading-relaxed">
-                    Powering Communities. Connecting Continents. From Ghana to America, we're building a cleaner energy future.
+                    Powering American Businesses &amp; Communities with High-Performance Clean Energy Infrastructure.
                 </p>
-                <!-- Social Channels with micro-animations -->
+                <!-- Social Channels -->
                 <div class="flex gap-4">
                     <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-slate-800/80 hover:bg-primary-container/20 flex items-center justify-center text-pure-white hover:text-primary-container transition-all duration-300 border border-slate-700/50 hover:border-primary-container/30 hover:-translate-y-1 transform">
                         <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
@@ -373,7 +324,7 @@
                         <svg class="w-5 h-5 text-primary-container mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                         <div>
                             <span class="block text-[10px] text-surface-variant/40 uppercase tracking-wider font-semibold mb-0.5">US Office</span>
-                            <span class="font-body-md text-body-md text-surface-variant/80 leading-relaxed">NorthLite Solar INC, 8070 Georgia Ave, Suite 204, Silver Spring, MD 20910-4948</span>
+                            <span class="font-body-md text-body-md text-surface-variant/80 leading-relaxed">NorthLite Inc, 8070 Georgia Ave, Suite 204, Silver Spring, MD 20910-4948</span>
                         </div>
                     </li>
                 </ul>
@@ -384,10 +335,10 @@
         <div class="border-t border-outline/10 pt-8 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="flex flex-col items-center md:items-start gap-1">
                 <p class="font-body-md text-body-md text-surface-variant/60 text-sm text-center md:text-left">
-                    &copy; 2026 NorthLite Solar. All rights reserved.
+                    &copy; 2026 NorthLite Inc. All rights reserved.
                 </p>
                 <p class="font-body-md text-body-md text-surface-variant/40 text-xs text-center md:text-left">
-                    High-Performance Solar Infrastructure for Africa & America.
+                    High-Performance Solar Infrastructure across the United States.
                 </p>
             </div>
             <div class="flex gap-6 mt-2 md:mt-0">
@@ -409,22 +360,6 @@
           }
         });
       }
-    </script>
-
-    <!-- HubSpot Tracking & Live Chat Integration (Associated with care@northlitesolar.com) -->
-    <script type="text/javascript">
-        (function() {
-            var portalId = "{{ env.HUBSPOT_PORTAL_ID }}";
-            if (portalId && portalId !== "YOUR_HUBSPOT_PORTAL_ID") {
-                var s = document.createElement("script");
-                s.type = "text/javascript";
-                s.id = "hs-script-loader";
-                s.async = true;
-                s.defer = true;
-                s.src = "//js.hs-scripts.com/" + portalId + ".js";
-                document.head.appendChild(s);
-            }
-        })();
     </script>
 </body>
 </html>
