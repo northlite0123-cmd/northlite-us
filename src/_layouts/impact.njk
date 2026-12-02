@@ -89,6 +89,51 @@ layout: "base.njk"
         </div>
     </section>
 
+    {% if dashboard %}
+    <!-- Results Dashboard -->
+    <section id="results" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 reveal">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+            <div>
+                <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block font-bold">Reporting</span>
+                <h2 class="font-headline-lg text-3xl md:text-headline-lg text-slate-deep font-bold">{{ dashboard.title }}</h2>
+            </div>
+            <p class="font-body-md text-sm text-secondary max-w-md leading-relaxed">{{ dashboard.note }}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-outline-variant/30 border border-outline-variant/30">
+            {% for m in dashboard.metrics %}
+            <div class="bg-pure-white p-6">
+                <span class="font-mono text-[11px] text-secondary uppercase tracking-wider block mb-3">{{ m.label }}</span>
+                <span class="font-display-lg text-2xl text-slate-deep/40 font-bold block mb-2" aria-label="Not yet reported">&mdash;</span>
+                <span class="font-body-md text-xs text-secondary">{{ m.basis }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        <p class="font-mono text-xs text-primary uppercase tracking-wider font-bold mt-4">{{ dashboard.status }}</p>
+    </section>
+    {% endif %}
+
+    {% if participate %}
+    <!-- Beneficiaries, donors, grants -->
+    <section id="participate" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 reveal">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for col in participate %}
+            <div class="border-t-2 border-slate-deep pt-6">
+                <h3 class="font-headline-md text-xl text-slate-deep font-bold mb-4">{{ col.title }}</h3>
+                <ul class="space-y-3">
+                    {% for point in col.points %}
+                    <li class="font-body-md text-sm text-secondary leading-relaxed pl-4 border-l border-primary/40">{{ point }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="mt-10 flex flex-wrap gap-4">
+            <a href="/donate" class="bg-primary text-pure-white font-body-md text-sm font-semibold px-6 py-3 rounded-sm hover:bg-slate-deep transition-colors">Fund a unit</a>
+            <a href="/contact" class="border border-slate-deep text-slate-deep font-body-md text-sm font-semibold px-6 py-3 rounded-sm hover:bg-slate-deep hover:text-pure-white transition-colors">Discuss a grant</a>
+        </div>
+    </section>
+    {% endif %}
+
     <!-- SDGs Section -->
     <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 reveal">
         <div class="mb-16 text-center">

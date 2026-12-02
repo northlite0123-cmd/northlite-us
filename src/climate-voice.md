@@ -1,0 +1,66 @@
+---
+layout: platform.njk
+title: "Climate Voice"
+description: "NorthLite's climate-resilience agenda: energy access, adaptation, productive-use solar and water, and the financing gap for African commercial and industrial projects."
+hero:
+  kicker: "Climate voice"
+  title: "African climate resilience, from project evidence."
+  lede: "NorthLite speaks on energy access, adaptation, distributed resilience, water-energy-food linkages, women's productive use, and the financing gap facing African commercial and industrial solar."
+  image: "/assets/images/ENGINEERING-scaled.jpg.jpeg"
+blocks:
+  - type: prose
+    kicker: "Stance"
+    title: "Advocacy follows the project file."
+    paragraphs:
+      - "Public positions are drawn from documented projects and published methods. The commercial platform and the charitable program carry the evidence. Speaking, briefs, and the annual report point back to that record."
+      - "The CEO and designated technical and impact leads keep one speaker calendar, so the company does not present conflicting claims in different rooms."
+  - type: specs
+    kicker: "Agenda"
+    title: "What we will argue in public."
+    items:
+      - index: "01"
+        title: "Energy access"
+        body: "Reliable power for homes, enterprises, clinics, and farms, including sites the central grid does not serve well."
+      - index: "02"
+        title: "Adaptation"
+        body: "Distributed solar and storage as a resilience tool, specified to a use case, with the compliance status of any rapid-deployment product stated plainly."
+      - index: "03"
+        title: "Water, energy, food"
+        body: "Solar pumping for potable water and irrigation, and the income effect of productive-use power for small farmers."
+      - index: "04"
+        title: "Women's productive use"
+        body: "Program design that prioritizes women farmers as the users and operators of productive-use systems, with the share measured and reported."
+      - index: "05"
+        title: "The C&I financing gap"
+        body: "Why bankable commercial solar in African markets still struggles to find patient capital, and what project-level controls make a file financeable."
+      - index: "06"
+        title: "African priorities in global rooms"
+        body: "A seat for African operating experience in climate, university, and policy conversations that otherwise discuss the continent from a distance."
+  - type: rows
+    kicker: "2027 program"
+    title: "The public outputs we are building."
+    intro: "These are management aims for the year. They are a work plan, not a claim that the record already exists."
+    items:
+      - label: "Forums"
+        title: "Speaking"
+        body: "A calendar of qualified local and international forums, universities, industry events, and climate meetings. Invitations are accepted when the session matches a topic we can support with evidence."
+      - label: "Briefs"
+        title: "Policy notes"
+        body: "Evidence-based briefs on commercial and industrial financing, productive-use solar and water, and resilient distributed energy. The minimum aim is three."
+      - label: "Partners"
+        title: "Institutions"
+        body: "Working relationships with climate, academic, development, and industry institutions. A memorandum is announced when it is signed."
+      - label: "Commentary"
+        title: "Articles and interviews"
+        body: "Technical articles, interviews, webinars, and expert commentary. Launch updates and verified impact stories also run through News."
+      - label: "Report"
+        title: "Annual publication"
+        body: "The NorthLite Africa Climate Resilience and Impact Report, published when the underlying project evidence and the reporting method are ready."
+  - type: cta
+    title: "Invite a speaker or request a briefing."
+    body: "Send the forum, the date, the audience, and the question you want answered. We will confirm whether a NorthLite speaker can take it and which evidence the remarks will use."
+    primary_label: "Speaking request"
+    primary_href: "/contact?interest=speaking"
+    secondary_label: "News and notes"
+    secondary_href: "/news"
+---

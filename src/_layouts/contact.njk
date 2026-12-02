@@ -71,7 +71,7 @@ layout: "base.njk"
         </div>
 
         <!-- Right Column: Interactive Consultation Form (All Fields Required) -->
-        <div class="lg:col-span-7 flex flex-col gap-8 reveal delay-100" id="contact-form">
+        <div class="lg:col-span-7 flex flex-col gap-8 reveal delay-100" id="consultation">
             <div class="bg-pure-white border border-outline-variant/30 rounded-sm p-8 md:p-10 shadow-sm">
                 <span class="font-mono text-xs text-primary uppercase tracking-widest mb-2 block font-bold">Consultation</span>
                 <h2 class="font-headline-md text-2xl text-slate-deep font-bold mb-2">{{ form.title }}</h2>
@@ -100,15 +100,22 @@ layout: "base.njk"
                         <label for="form-interest" class="sr-only">Primary Interest</label>
                         <select class="form-input text-secondary appearance-none cursor-pointer bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23515f79%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[position:right_1rem_center] bg-[length:1.2em_1.2em]" id="form-interest" name="interest" required>
                             <option value="" disabled selected>Primary Interest *</option>
-                            <option value="residential">Residential Solar Solutions</option>
-                            <option value="commercial">Commercial &amp; Industrial Solar</option>
-                            <option value="maintenance">Operations &amp; Maintenance (O&amp;M)</option>
-                            <option value="advisory">Consulting &amp; Advisory</option>
+                            <option value="smart-home">Smart Home</option>
+                            <option value="smart-ci">Smart C&amp;I</option>
+                            <option value="rapid-energy">Rapid Energy Unit</option>
+                            <option value="diaspora">Diaspora energy project</option>
+                            <option value="africa">Africa project</option>
+                            <option value="climate-finance">Climate finance introduction</option>
+                            <option value="partnership">Investors and partners</option>
+                            <option value="impact">Nonprofit / donor partnership</option>
+                            <option value="speaking">Speaking and climate voice</option>
+                            <option value="maryland">Maryland office</option>
+                            <option value="careers">Careers</option>
                         </select>
                     </div>
                     <div>
                         <label for="form-message" class="sr-only">Message details</label>
-                        <textarea class="form-input resize-none h-32" id="form-message" name="message" placeholder="Tell us about your property, average utility bill, or project requirements... *" rows="4" required></textarea>
+                        <textarea class="form-input resize-none h-32" id="form-message" name="message" placeholder="Site, country, and what you need decided. *" rows="4" required></textarea>
                     </div>
                     <button class="w-full bg-primary text-pure-white font-mono text-xs uppercase tracking-wider py-3.5 rounded-sm hover:bg-slate-deep transition-all mt-2 flex items-center justify-center gap-2 font-bold" id="form-submit-btn" type="submit">
                         <span>{{ form.submit_btn }}</span>
@@ -120,6 +127,15 @@ layout: "base.njk"
 
     </div>
 
+    <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function () {
+            const interest = new URLSearchParams(window.location.search).get('interest');
+            const select = document.getElementById('form-interest');
+            if (!interest || !select) return;
+            const match = Array.from(select.options).some(function (option) { return option.value === interest; });
+            if (match) select.value = interest;
+        });
+    </script>
     <!-- Web3Forms AJAX Submission Handler Script -->
     <script type="text/javascript">
         document.getElementById('consultation-form').addEventListener('submit', function(e) {

@@ -86,7 +86,7 @@ html {
   border: 1px solid #E6E2DA;
   border-radius: 4px;
   color: #1E293B;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-size: 0.875rem;
   transition: border-color 0.2s ease;
 }
@@ -231,6 +231,11 @@ body:not(.has-transparent-header) #site-header #drawer-open-btn {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+#mobile-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
 }
 
 

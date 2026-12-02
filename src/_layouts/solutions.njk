@@ -210,7 +210,7 @@ layout: "base.njk"
     function initTabFromUrl() {
         const urlParams = new URLSearchParams(window.location.search);
         const tabParam = urlParams.get('tab');
-        const validTabs = ['on-grid', 'off-grid', 'zero-invest', 'commercial', 'smart-seru'];
+        const validTabs = [{% for tab in switcher.tabs %}"{{ tab.id }}"{% if not loop.last %}, {% endif %}{% endfor %}];
         
         if (tabParam && validTabs.includes(tabParam)) {
             setTimeout(() => {

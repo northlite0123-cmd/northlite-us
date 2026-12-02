@@ -1,101 +1,108 @@
 ---
 transparent_header: true
 layout: "home.njk"
-title: "NorthLite - High-Performance Solar Infrastructure for America"
-description: "Delivering high-performance commercial and residential solar solutions across the United States."
+title: "NorthLite Solar Inc. | Maryland and Africa"
+description: "NorthLite Solar Inc. is a Maryland-based clean-energy and climate-resilience company connecting U.S. technology and capital with African project execution."
 hero:
-  heading: "Reliable, Clean Energy Tailored for America's Growth"
-  subheading: "Powering Businesses. Strengthening Communities. Building a cleaner energy future for America."
-  body: "NorthLite is a premium clean energy enterprise specializing in the design, financing, and management of commercial, industrial, and residential solar power projects across the United States. Based in Maryland, NorthLite delivers comprehensive engineering, procurement, construction (EPC), and structured project financing solutions to reduce energy costs and advance scalable solar infrastructure."
+  kicker: "Silver Spring, Maryland · Q2 2027"
+  heading: "Powering Resilience. Mobilizing Climate Capital. Connecting America and Africa."
+  subheading: "NorthLite Solar Inc. is a Maryland-based clean-energy and climate-resilience company delivering smart solar and storage solutions, mobilizing patient capital for African energy projects, serving U.S.-based Ghanaians and the wider African diaspora with trusted energy solutions in Africa, expanding solar-powered water access, and advancing Africa's voice in the global climate conversation."
+  primary_label: "Smart solar"
+  primary_href: "/solutions"
+  secondary_label: "Diaspora desk"
+  secondary_href: "/diaspora"
   image: "/assets/images/Akayet-Copy-scaled.jpeg"
 story:
-  heading: "Built on Excellence. Driving American Innovation."
+  heading: "Ghana since 2009. Silver Spring since 2024."
   body: >-
-    NorthLite began with a simple mission: make clean, reliable energy accessible to businesses and homeowners across America.
-
-
-    Over the years, our team has successfully delivered solar energy solutions for commercial facilities, industrial operations, business centers, and residential communities. Through technical expertise and trusted partnerships, we've built a reputation for delivering engineering results that matter.
-
-
-    Today, NorthLite is expanding our footprint across the United States, bringing proven technical capability, zero-down PPA financing models, and resilient energy storage systems to American properties.
+    <p>The NorthLite journey began in Ghana. The company has operated as a renewable-energy business since 2009, growing from off-grid solar distribution and rural electrification into commercial and industrial solar, energy storage, project development, and financing.</p>
+    <p>A presence in Silver Spring, Maryland has been in place since October 2024. Q2 2027 is the operational launch of the U.S. platform: market validation, product compliance, local partnerships, capital structuring, and measurable commercial traction. The U.S. company is the commercial, capital, technology, and stakeholder interface. NorthLite's African operating network remains the execution engine for projects in Ghana and selected African markets.</p>
 why_us:
-  heading: "Proven Experience. Trusted Delivery."
+  heading: "Five engines. One platform."
   pillars:
-    - title: "16+ Years of Professional Leadership"
-      description: "Delivering high-performance renewable energy solutions across diverse commercial sectors."
-      icon: "insights"
-    - title: "High-Yield Commercial Solar"
-      description: "Supporting enterprise facilities, institutions, and real estate developments with dependable solar infrastructure."
-      icon: "verified"
-    - title: "American Clean Energy Focus"
-      description: "Combining established engineering practices with cutting-edge U.S. clean-tech standards."
-      icon: "public"
-    - title: "Carbon Offsets & Cost Reductions"
-      description: "Helping American organizations reduce carbon emissions while lowering utility expenses by up to 40%."
-      icon: "co2"
-    - title: "Investment-Ready Solar Projects"
-      description: "Structuring bankable Special Purpose Vehicle (SPV) financing models for long-term returns."
-      icon: "trending_up"
+    - title: "Products and resilience"
+      description: "Smart Home, Smart C&I, and modular solar plus storage for U.S. customers, institutions, and distribution into African markets."
+      href: "/solutions"
+      link_label: "Smart solar"
+    - title: "Climate finance"
+      description: "A U.S.-governed capital platform for bankable African distributed-energy projects, opened only through a counsel-approved pathway."
+      href: "/climate-finance"
+      link_label: "Platform thesis"
+    - title: "Nonprofit impact"
+      description: "A separated charitable program for solar water pumping and productive-use irrigation, with priority for underserved rural communities and women farmers in Ghana."
+      href: "/impact"
+      link_label: "Impact program"
+    - title: "Diaspora energy"
+      description: "A Maryland-managed service for U.S.-based Ghanaians and the wider African diaspora to develop, procure, install, monitor, and maintain projects in Africa."
+      href: "/diaspora"
+      link_label: "Diaspora desk"
+    - title: "Climate advocacy"
+      description: "An evidence-based voice on African climate resilience, energy access, adaptation, and the financing gap facing commercial and industrial solar."
+      href: "/climate-voice"
+      link_label: "Climate voice"
 services:
-  - title: "Commercial & Industrial Solar"
-    tagline: "Energy Solutions for Business Growth"
-    description: >-
-      Reduce operational costs, improve energy reliability, and strengthen your ESG commitments with solar installations ranging from 100 kW to 5 MW. We act as your project developer and EPC manager, structuring your project under our Special Purpose Vehicle (SPV) framework. This model allows American businesses to transition to solar with zero upfront capital cost while delivering predictable long-term energy savings.
+  - title: "Smart C&I"
+    tagline: "Commercial, industrial, institutional"
+    description: "Modular rooftop and carport PV, battery storage, an energy management system, an energy audit, and a financing pathway. Built in scalable blocks for SMEs, commercial buildings, and institutions, with performance reporting."
     image: "/assets/images/Q4A1292-1-scaled.jpg.jpeg"
-  - title: "Residential Solar"
-    tagline: "Smarter Energy for Modern Homes"
-    description: >-
-      Whether you're motivated by sustainability, energy independence, or lower utility bills, our residential solar solutions help American homeowners take control of their energy future. Services include:
-      - Rooftop solar installations
-      - Battery storage integration
-      - Energy optimization systems
-      - Solar consultations and planning
+    href: "/solutions?tab=smart-ci"
+    cta: "View Smart C&I"
+  - title: "Smart Home"
+    tagline: "Pre-engineered PV, storage, controls"
+    description: "Packaged solar and storage with smart controls, a standardized bill of materials, monitoring, and partner installation where the site requires a licensed contractor."
     image: "/assets/images/hero_solar.jpg"
-  - title: "Zero Investment Solar (PPA)"
-    tagline: "Clean Energy with Zero Capital Expense"
-    description: >-
-      Our Power Purchase Agreement (PPA) structure enables real estate developers and commercial facility owners to adopt clean energy without upfront capital outlay. NorthLite finances, builds, operates, and maintains the solar installation while you purchase power at a guaranteed discount below local grid utility rates.
+    href: "/solutions?tab=smart-home"
+    cta: "View Smart Home"
+  - title: "Rapid Energy Unit"
+    tagline: "Containerized solar and storage"
+    description: "A preconstructed package of PV, battery storage, distribution, and control for rapid deployment. Specifications are in a compliance review. Emergency and disaster-response claims wait until that path is complete for the intended configuration."
     image: "/assets/images/20250529_123218-2-scaled.jpg.jpeg"
-  - title: "Renewable Energy Investment"
-    tagline: "Connecting Capital with Impact"
-    description: >-
-      We structure bankable U.S. clean-energy assets. Through dedicated Special Purpose Vehicles (SPVs), NorthLite creates transparent, high-yield investment opportunities. This framework offers private and institutional investors predictable long-term returns backed by resilient, real-world solar assets.
-    image: "/assets/images/PROJECT-FINANCE.jpeg"
-  - title: "Climate Resilience & Emergency Storage"
-    tagline: "Energy When It Matters Most"
-    description: >-
-      During extreme weather, grid instability, or emergency outages, power is critical. NorthLite deploys modular battery storage and Smart Solar Emergency Response Units (SERU) to keep critical facilities, commercial sites, and residential buildings powered through any outage.
-    image: "/assets/images/OPERATIONS-MAINTENANCE-1.jpg.jpeg"
+    href: "/rapid-energy"
+    cta: "Product status"
+  - title: "Diaspora Energy Service"
+    tagline: "U.S. interface, African execution"
+    description: "Consultation, design, procurement coordination, USD contracting where appropriate, installation through NorthLite Africa, remote monitoring, and after-sales support for homes, businesses, and institutions in Africa."
+    image: "/assets/images/pic-898989.png"
+    href: "/diaspora"
+    cta: "Open the desk"
+delivery:
+  kicker: "Commercial principle"
+  heading: "Standardized offers. Named delivery roles."
+  intro: "NorthLite leads with demonstrable product families and a partner-enabled field model. Maryland energy programs that support storage, resilience, and building decarbonization are reviewed when a project is scoped. Incentive rules change, so they are confirmed at application and are not written into long-term claims."
+  items:
+    - label: "01 Products"
+      body: "Three hardware families are being frozen: Smart Home, Smart C&I, and the Rapid Energy Unit. Each family will carry a specification, a warranty position, an installation boundary, and a target use case before it is sold as a standard offer."
+    - label: "02 Maryland field work"
+      body: "Electrical and solar installation in Maryland is performed by qualified licensed partners. NorthLite takes on self-performed installation when contractor licensing, insurance, and field controls are in place."
+    - label: "03 Capital"
+      body: "Project development and climate-finance conversations are introductory. Public solicitation waits for U.S. securities counsel to approve the structure and the offering pathway."
 impact:
-  heading: "Renewable Energy with Purpose"
+  heading: "Water, productive use, and measured results"
   body: >-
-    Our work extends beyond solar installations. We believe clean energy should:
-    - Reduce operating costs for American enterprises
-    - Strengthen local grid stability
-    - Provide energy independence to American property owners
-    - Accelerate North American net-zero emissions targets
-    
-    Every project we undertake contributes toward a cleaner, more resilient future.
+    <p>The nonprofit program funds solar-powered borehole and water-pumping systems for potable water and productive-use irrigation. Priority goes to underserved rural communities and women farmers in Ghana.</p>
+    <p>Donors should expect a separated program: beneficiary criteria, restricted-fund accounting, and reporting that covers baseline, commissioning, and follow-up. Pilot scale follows grant awards and site validation.</p>
 foundation:
-  heading: "Empowering Communities Through Clean Energy"
+  heading: "A charitable platform, kept separate"
   body: >-
-    Our philanthropic initiative is focused on bringing clean energy access to underserved communities across America. Planned initiatives include:
-    - Community solar access for low-to-moderate income households
-    - Solar electrification for community centers and health facilities
-    - Clean energy workforce development & technical workshops
-    - Emergency microgrid backup for local community centers
-    
-    Together, we can create lasting impact where it's needed most.
+    <p>NorthLite's nonprofit vehicle is an impact platform with its own governance. Restricted funds, beneficiaries, procurement, and reporting stay separate from for-profit operations and related-party transactions.</p>
+    <p>Fundable units are a potable-water system, a women-led irrigation cluster, and training with operations, maintenance, monitoring, and impact verification.</p>
 footprints:
+  ghana_points:
+    - "Primary execution for projects in Ghana and selected African markets."
+    - "Engineering, procurement, installation, commissioning, operations, and maintenance."
+    - "Commercial and industrial solar, off-grid systems, and productive-use energy, including solar water pumping."
+    - "Local project development under documented service agreements with the U.S. company."
   us_points:
-    - "Headquartered in Silver Spring, Maryland (8070 Georgia Ave, Suite 204)."
-    - "Turnkey structured project financing and SPV management for commercial solar assets."
-    - "Comprehensive EPC management, supply chain coordination, and high-efficiency engineering."
-    - "Dedicated client support team available at care@northlitesolar.com and +1 240 351 9922."
+    - "Headquarters at 8070 Georgia Ave, Suite 204, Silver Spring, Maryland, since October 2024."
+    - "Commercial, capital, technology, and stakeholder interface for the group."
+    - "Diaspora customer desk: consultation, USD contracting, milestone reporting, and after-sales coordination."
+    - "care@northlitesolar.com · +1 240 351 9922"
 testimonials:
-  - quote: "NorthLite represents the next generation of renewable energy leadership, combining technical engineering precision with transparent financial structuring."
-  - quote: "Their experience delivering real-world commercial energy solutions makes them an invaluable partner for long-term clean energy transition."
+  - quote: "NorthLite Solar Inc. connects clean-energy technology, capital, and markets to deliver resilient energy solutions and measurable climate impact across the United States and Africa."
+    author: "Corporate positioning"
+  - quote: "We are a Maryland-based clean-energy and climate-resilience company connecting U.S. technology, capital, and institutional partnerships with proven African solar project development and execution."
+    author: "Strategic positioning"
 cta:
-  heading: "Ready to Build a Sustainable Future?"
-  body: "Whether you're looking to install solar, finance a commercial energy project, or reduce utility costs, NorthLite is ready to help. Let's build a cleaner energy future together."
+  heading: "Start with the Silver Spring desk."
+  body: "Product packages, a diaspora project in Africa, a donor conversation, or an institutional introduction. Tell us which engine you need and we will route it."
 ---

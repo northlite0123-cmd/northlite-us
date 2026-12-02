@@ -1,0 +1,75 @@
+---
+layout: platform.njk
+title: "Climate Finance"
+description: "NorthLite's climate-finance thesis for bankable African distributed energy. This page describes governance and project criteria. It is not an offer to sell securities."
+hero:
+  kicker: "Capital platform"
+  title: "Climate finance for bankable African assets."
+  lede: "A U.S.-governed platform for patient capital into African distributed-energy projects, beginning with commercial and industrial solar and storage in Ghana."
+  image: "/assets/images/PROJECT-FINANCE.jpeg"
+blocks:
+  - type: note
+    kicker: "Securities notice"
+    title: "This page is not an offer or a solicitation."
+    paragraphs:
+      - "Nothing on this website is an offer to sell securities, a solicitation of an offer to buy securities, or investment advice. NorthLite will not undertake public investment solicitation until U.S. securities counsel approves the structure and the offering pathway."
+      - "An inquiry is a request for a conversation. Eligibility, subscription materials, and any data-room access follow that counsel-approved path."
+  - type: prose
+    kicker: "Thesis"
+    title: "Patient capital against long-lived solar cash flows."
+    paragraphs:
+      - "The platform is designed to narrow the gap between high local financing costs and the long operating life of a solar asset. The method is institutional governance, project-level risk controls, and impact reporting that an investor can audit."
+      - "The U.S. company originates, governs, and reports. Projects are executed through NorthLite's African operating network under documented commercial terms. The first geography is Ghana commercial and industrial solar and storage, with other African markets added only when the same underwriting file can be built."
+  - type: rows
+    kicker: "Workstreams"
+    title: "What has to exist before capital is raised."
+    items:
+      - label: "Legal"
+        title: "Structure and solicitation controls"
+        body: "Counsel-approved fund or SPV architecture, an exemption or registration analysis, and written controls on who may be contacted and how."
+      - label: "Governance"
+        title: "Investment committee"
+        body: "A charter, a conflicts policy, approval thresholds, and a project scoring model. The committee sits before any project is accepted."
+      - label: "Underwriting"
+        title: "Project file"
+        body: "Offtaker credit, energy baseline, EPC budget, tariff or savings case, foreign-exchange exposure, debt service coverage, security, insurance, permits, and an exit or refinance case."
+      - label: "Capital stack"
+        title: "Layers, when available"
+        body: "The intended stack can include patient debt, blended finance, guarantees or first-loss where a program actually offers them, sponsor equity, and project-level co-investment. Availability is confirmed per project. It is not assumed."
+      - label: "Reporting"
+        title: "Quarterly dashboard"
+        body: "Financial, operational, and impact reporting, plus portfolio performance and covenant monitoring, on a fixed quarterly cycle."
+      - label: "Data room"
+        title: "Evidence, not a pitch deck"
+        body: "Corporate documents, audited or management accounts, project contracts, technical due diligence, ESG and impact evidence, and the management track record. Access is permissioned."
+  - type: specs
+    kicker: "Project gate"
+    title: "A project enters the platform only with a complete file."
+    intro: "These are admission rules for the pipeline. They are not a list of projects currently offered for investment."
+    items:
+      - index: "01"
+        title: "Offtaker diligence"
+        body: "A named offtaker, a credit view, and a contract form that matches how the project is paid."
+      - index: "02"
+        title: "Technical design"
+        body: "A design, an energy baseline, and an EPC budget a third party can review."
+      - index: "03"
+        title: "Economics"
+        body: "An auditable model covering tariff or savings, foreign exchange, coverage, tenor, and the security package."
+      - index: "04"
+        title: "Rights and risk"
+        body: "Permits, site control, and a written allocation of construction, performance, and operating risk."
+      - index: "05"
+        title: "Impact evidence"
+        body: "A baseline and a reporting method, kept separate from any charitable funds raised for the rural water program."
+      - index: "06"
+        title: "Counsel path"
+        body: "No marketing of an interest in the vehicle until the offering analysis for that raise is complete."
+  - type: cta
+    title: "Request an institutional introduction."
+    body: "Family offices, development finance institutions, climate funds, foundations, and banks can ask for a conversation. Materials are shared only after the eligibility step."
+    primary_label: "Investor inquiry"
+    primary_href: "/contact?interest=climate-finance"
+    secondary_label: "Inquiry process"
+    secondary_href: "/investors"
+---

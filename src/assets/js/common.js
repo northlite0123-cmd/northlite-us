@@ -16,60 +16,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Controls the mobile drawer behavior
 function initMobileDrawer() {
-    const openBtn = document.getElementById('drawer-open-btn');
-    const closeBtn = document.getElementById('drawer-close-btn');
-    const drawer = document.getElementById('nav-drawer');
-    const overlay = document.getElementById('drawer-overlay');
+    const openBtn = document.getElementById('mobile-menu-btn') || document.getElementById('drawer-open-btn');
+    const closeBtn = document.getElementById('close-drawer-btn') || document.getElementById('drawer-close-btn');
+    const drawer = document.getElementById('mobile-drawer') || document.getElementById('nav-drawer');
 
-    if (!openBtn || !drawer || !overlay) return;
+    if (!openBtn || !drawer) return;
 
     function openDrawer() {
-        // Remove native hidden attribute so transition can trigger
-        drawer.removeAttribute('hidden');
-        overlay.removeAttribute('hidden');
-        
-        // Wait a frame for browser layout to update, then transition style changes
-        setTimeout(() => {
-            drawer.classList.remove('-translate-x-full');
-            drawer.classList.add('open-drawer-links');
-            overlay.classList.add('open-overlay');
-            overlay.classList.remove('opacity-0', 'pointer-events-none');
-        }, 20);
-
+        drawer.classList.add('is-open');
+        openBtn.setAttribute('aria-expanded', 'true');
         document.body.classList.add('overflow-hidden');
     }
 
     function closeDrawer() {
-        drawer.classList.add('-translate-x-full');
-        drawer.classList.remove('open-drawer-links');
-        overlay.classList.remove('open-overlay');
-        overlay.classList.add('opacity-0', 'pointer-events-none');
+        drawer.classList.remove('is-open');
+        openBtn.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('overflow-hidden');
-
-        // Apply native hidden back only after transitions complete (300ms)
-        setTimeout(() => {
-            if (!drawer.classList.contains('open-drawer-links')) {
-                drawer.setAttribute('hidden', '');
-                overlay.setAttribute('hidden', '');
-            }
-        }, 300);
     }
 
+    openBtn.setAttribute('aria-expanded', 'false');
+    openBtn.setAttribute('aria-controls', drawer.id);
     openBtn.addEventListener('click', openDrawer);
     if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-    overlay.addEventListener('click', closeDrawer);
 
-    // Also close drawer when custom navigation links inside the drawer are clicked
-    const drawerLinks = drawer.querySelectorAll('a');
-    drawerLinks.forEach(link => {
-        link.addEventListener('click', closeDrawer);
+    drawer.addEventListener('click', (event) => {
+        if (event.target === drawer) closeDrawer();
     });
 
-    // Auto-close mobile drawer if the screen is resized to desktop width (>= 768px)
-    window.addEventListener('resize', () => {
-        if (window.innerWidth >= 768 && drawer.classList.contains('open-drawer-links')) {
-            closeDrawer();
-        }
+    drawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeDrawer);
     });
 }
 

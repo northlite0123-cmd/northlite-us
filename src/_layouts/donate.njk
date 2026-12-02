@@ -130,8 +130,8 @@ layout: "base.njk"
             <!-- Wire Transfer & ACH Box -->
             <div class="bg-pure-white border border-outline-variant/30 p-8 rounded-sm shadow-sm">
                 <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block font-bold">Corporate &amp; Bank Wire Transfers</span>
-                <h4 class="font-headline-md text-lg text-slate-deep font-bold mb-4">Direct ACH / Wire Details</h4>
-                
+                <h4 class="font-headline-md text-lg text-slate-deep font-bold mb-4">Restricted-fund instructions</h4>
+                {% if bank_info.publish %}
                 <table class="w-full font-mono text-xs text-left">
                     <tbody>
                         <tr class="border-b border-outline-variant/20">
@@ -156,6 +156,9 @@ layout: "base.njk"
                         </tr>
                     </tbody>
                 </table>
+                {% else %}
+                <p class="font-body-md text-sm text-secondary leading-relaxed">Wire and ACH details for restricted gifts are sent after a donor conversation, against a named unit and a gift agreement. They are not published on this page.</p>
+                {% endif %}
                 
                 <p class="font-body-md text-[11px] text-secondary mt-4 leading-relaxed italic">
                     For custom grant agreements, corporate match programs, or wire transfer receipts, please contact <a href="mailto:care@northlitesolar.com" class="text-primary font-bold hover:underline">care@northlitesolar.com</a>.

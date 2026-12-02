@@ -15,15 +15,21 @@ collections:
         file: "src/index.md"
         fields:
           - {label: "Title", name: "title", widget: "string"}
+          - {label: "Layout", name: "layout", widget: "hidden", default: "home.njk"}
           - {label: "Description", name: "description", widget: "string"}
+          - {label: "Transparent Header", name: "transparent_header", widget: "boolean", default: true}
           - label: "Hero Section"
             name: "hero"
             widget: "object"
             fields:
+              - {label: "Kicker", name: "kicker", widget: "string"}
               - {label: "Heading", name: "heading", widget: "string"}
-              - {label: "Subheading", name: "subheading", widget: "string"}
-              - {label: "Body", name: "body", widget: "text"}
-              - {label: "Background Images", name: "bg_images", widget: "list", field: {label: "Image", name: "image", widget: "image"}}
+              - {label: "Subheading", name: "subheading", widget: "text"}
+              - {label: "Primary Button Label", name: "primary_label", widget: "string"}
+              - {label: "Primary Button Link", name: "primary_href", widget: "string"}
+              - {label: "Secondary Button Label", name: "secondary_label", widget: "string"}
+              - {label: "Secondary Button Link", name: "secondary_href", widget: "string"}
+              - {label: "Background Image", name: "image", widget: "image"}
           - label: "Our Story"
             name: "story"
             widget: "object"
@@ -35,7 +41,7 @@ collections:
             widget: "object"
             fields:
               - {label: "Heading", name: "heading", widget: "string"}
-              - {label: "Pillars", name: "pillars", widget: "list", fields: [{label: "Title", name: "title", widget: "string"}, {label: "Description", name: "description", widget: "string"}, {label: "Icon", name: "icon", widget: "string"}]}
+              - {label: "Pillars", name: "pillars", widget: "list", fields: [{label: "Title", name: "title", widget: "string"}, {label: "Description", name: "description", widget: "text"}, {label: "Link", name: "href", widget: "string"}, {label: "Link Label", name: "link_label", widget: "string"}]}
           - label: "Services"
             name: "services"
             widget: "list"
@@ -44,6 +50,21 @@ collections:
               - {label: "Tagline", name: "tagline", widget: "string"}
               - {label: "Description", name: "description", widget: "markdown"}
               - {label: "Image", name: "image", widget: "image", required: false}
+              - {label: "Link", name: "href", widget: "string"}
+              - {label: "Button Label", name: "cta", widget: "string"}
+          - label: "Delivery Model"
+            name: "delivery"
+            widget: "object"
+            fields:
+              - {label: "Kicker", name: "kicker", widget: "string"}
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Intro", name: "intro", widget: "text"}
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                fields:
+                  - {label: "Label", name: "label", widget: "string"}
+                  - {label: "Body", name: "body", widget: "text"}
           - label: "Impact"
             name: "impact"
             widget: "object"
@@ -60,8 +81,8 @@ collections:
             name: "footprints"
             widget: "object"
             fields:
-              - {label: "Ghana Points", name: "ghana_points", widget: "list"}
-              - {label: "US Points", name: "us_points", widget: "list"}
+              - {label: "Ghana Points", name: "ghana_points", widget: "list", field: {label: "Item", name: "item", widget: "text"}}
+              - {label: "US Points", name: "us_points", widget: "list", field: {label: "Item", name: "item", widget: "text"}}
           - label: "Testimonials"
             name: "testimonials"
             widget: "list"
@@ -80,6 +101,7 @@ collections:
         file: "src/about.md"
         fields:
           - {label: "Title", name: "title", widget: "string"}
+          - {label: "Layout", name: "layout", widget: "hidden", default: "about.njk"}
           - label: "Hero Section"
             name: "hero"
             widget: "object"
@@ -93,6 +115,16 @@ collections:
               - {label: "Quote Text", name: "text", widget: "text"}
               - {label: "Author", name: "author", widget: "string"}
               - {label: "Role", name: "role", widget: "string"}
+          - label: "Company Profile"
+            name: "profile"
+            widget: "object"
+            fields:
+              - {label: "Who We Are", name: "who_we_are", widget: "text"}
+              - {label: "Positioning", name: "positioning", widget: "text"}
+              - {label: "What We Do", name: "what_we_do", widget: "list", field: {label: "Item", name: "item", widget: "text"}}
+              - {label: "History", name: "history", widget: "text"}
+              - {label: "Innovation", name: "innovation", widget: "text"}
+              - {label: "Focus Areas", name: "focus", widget: "list", field: {label: "Item", name: "item", widget: "text"}}
           - label: "Specialized Divisions"
             name: "divisions"
             widget: "object"
@@ -107,7 +139,7 @@ collections:
                   - {label: "Image", name: "image", widget: "image"}
                   - {label: "Icon", name: "icon", widget: "string"}
                   - {label: "Description", name: "description", widget: "text"}
-                  - {label: "Points", name: "points", widget: "list"}
+                  - {label: "Points", name: "points", widget: "list", field: {label: "Item", name: "item", widget: "text"}}
           - label: "Team Members"
             name: "team"
             widget: "object"
@@ -139,6 +171,8 @@ collections:
         file: "src/solutions.md"
         fields:
           - {label: "Title", name: "title", widget: "string"}
+          - {label: "Layout", name: "layout", widget: "hidden", default: "solutions.njk"}
+          - {label: "Description (SEO)", name: "description", widget: "string"}
           - label: "Hero Section"
             name: "hero"
             widget: "object"
@@ -162,14 +196,13 @@ collections:
                   - {label: "Title", name: "title", widget: "string"}
                   - {label: "Image", name: "image", widget: "image"}
                   - {label: "Description", name: "description", widget: "text"}
-                  - {label: "Points List", name: "points", widget: "list", required: false}
+                  - {label: "Points List", name: "points", widget: "list", required: false, field: {label: "Item", name: "item", widget: "text"}}
                   - label: "Core Benefits"
                     name: "benefits"
                     widget: "list"
                     required: false
                     fields:
                       - {label: "Title", name: "title", widget: "string"}
-                      - {label: "Icon", name: "icon", widget: "string"}
                       - {label: "Description", name: "description", widget: "text"}
           - label: "Comprehensive Services"
             name: "services"
@@ -201,15 +234,22 @@ collections:
                 fields:
                   - {label: "Number (e.g. 01)", name: "number", widget: "string"}
                   - {label: "Title", name: "title", widget: "string"}
-                  - {label: "Icon", name: "icon", widget: "string"}
                   - {label: "Description", name: "description", widget: "text"}
-                  - {label: "Highlight Step?", name: "highlight", widget: "boolean", default: false}
 
       - label: "Contact Page"
         name: "contact"
         file: "src/contact.md"
         fields:
           - {label: "Title", name: "title", widget: "string"}
+          - {label: "Layout", name: "layout", widget: "hidden", default: "contact.njk"}
+          - {label: "Description (SEO)", name: "description", widget: "string"}
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Subtitle", name: "subtitle", widget: "string"}
+              - {label: "Hero Image", name: "image", widget: "image"}
           - label: "Header"
             name: "header"
             widget: "object"
@@ -250,6 +290,8 @@ collections:
         file: "src/impact.md"
         fields:
           - {label: "Title", name: "title", widget: "string"}
+          - {label: "Layout", name: "layout", widget: "hidden", default: "impact.njk"}
+          - {label: "Description (SEO)", name: "description", widget: "string"}
           - label: "Hero Section"
             name: "hero"
             widget: "object"
@@ -274,9 +316,28 @@ collections:
                 fields:
                   - {label: "Pillar Title", name: "title", widget: "string"}
                   - {label: "Icon (e.g. co2)", name: "icon", widget: "string"}
-                  - {label: "Badge CSS Class", name: "badge_bg", widget: "string"}
+                  - {label: "Image", name: "image", widget: "image", required: false}
                   - {label: "Description", name: "description", widget: "text"}
-                  - {label: "Points List", name: "points", widget: "list"}
+                  - {label: "Points List", name: "points", widget: "list", field: {label: "Item", name: "item", widget: "text"}}
+          - label: "Impact Dashboard"
+            name: "dashboard"
+            widget: "object"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Note", name: "note", widget: "text"}
+              - label: "Metrics"
+                name: "metrics"
+                widget: "list"
+                fields:
+                  - {label: "Label", name: "label", widget: "string"}
+                  - {label: "Basis", name: "basis", widget: "text"}
+              - {label: "Status", name: "status", widget: "string"}
+          - label: "Ways to Participate"
+            name: "participate"
+            widget: "list"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Points", name: "points", widget: "list", field: {label: "Item", name: "item", widget: "text"}}
           - label: "SDGs Supported"
             name: "sdgs"
             widget: "object"
@@ -298,6 +359,8 @@ collections:
         file: "src/foundation.md"
         fields:
           - {label: "Title", name: "title", widget: "string"}
+          - {label: "Layout", name: "layout", widget: "hidden", default: "foundation.njk"}
+          - {label: "Description (SEO)", name: "description", widget: "string"}
           - label: "Hero Section"
             name: "hero"
             widget: "object"
@@ -322,15 +385,15 @@ collections:
                 fields:
                   - {label: "Title", name: "title", widget: "string"}
                   - {label: "Icon (e.g. school)", name: "icon", widget: "string"}
-                  - {label: "Badge CSS Class", name: "badge_bg", widget: "string"}
-                  - {label: "Description", name: "text", widget: "text"}
-                  - {label: "Points List", name: "points", widget: "list"}
+                  - {label: "Image", name: "image", widget: "image", required: false}
+                  - {label: "Description", name: "description", widget: "text"}
+                  - {label: "Points List", name: "points", widget: "list", field: {label: "Item", name: "item", widget: "text"}}
           - label: "Partnership Settings"
             name: "partnership"
             widget: "object"
             fields:
               - {label: "Title", name: "title", widget: "string"}
-              - {label: "Body", name: "text", widget: "text"}
+              - {label: "Body", name: "body", widget: "text"}
               - {label: "CTA Text", name: "cta_text", widget: "string"}
               - {label: "Email", name: "email", widget: "string"}
 
@@ -339,6 +402,8 @@ collections:
         file: "src/events.md"
         fields:
           - {label: "Title", name: "title", widget: "string"}
+          - {label: "Layout", name: "layout", widget: "hidden", default: "events.njk"}
+          - {label: "Description (SEO)", name: "description", widget: "string"}
           - label: "Hero Section"
             name: "hero"
             widget: "object"
@@ -368,6 +433,7 @@ collections:
                   - {label: "Location", name: "location", widget: "string"}
                   - {label: "Focus/Details", name: "focus", widget: "text"}
                   - {label: "Keynote Speaker", name: "keynote", widget: "string", required: false}
+                  - {label: "Image", name: "image", widget: "image", required: false}
           - label: "Past Highlights"
             name: "past_highlights"
             widget: "object"
@@ -391,6 +457,8 @@ collections:
         file: "src/news.md"
         fields:
           - {label: "Title", name: "title", widget: "string"}
+          - {label: "Layout", name: "layout", widget: "hidden", default: "news.njk"}
+          - {label: "Description (SEO)", name: "description", widget: "string"}
           - label: "Hero Section"
             name: "hero"
             widget: "object"
@@ -423,3 +491,152 @@ collections:
             fields:
               - {label: "CTA Text", name: "text", widget: "string"}
               - {label: "Email", name: "email", widget: "string"}
+
+      - label: "Donate Page"
+        name: "donate"
+        file: "src/donate.md"
+        fields:
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Layout", name: "layout", widget: "hidden", default: "donate.njk"}
+          - {label: "Description (SEO)", name: "description", widget: "string"}
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Subtitle", name: "subtitle", widget: "string"}
+              - {label: "Hero Image", name: "image", widget: "image"}
+          - label: "Intro Section"
+            name: "intro"
+            widget: "object"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string"}
+              - {label: "Body", name: "body", widget: "text"}
+          - label: "Giving Tiers"
+            name: "tiers"
+            widget: "list"
+            fields:
+              - {label: "Amount (USD, number only)", name: "amount", widget: "string"}
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+          - label: "Bank / Wire Details"
+            name: "bank_info"
+            widget: "object"
+            fields:
+              - {label: "Show bank details on site?", name: "publish", widget: "boolean", default: false}
+              - {label: "Bank Name", name: "bank_name", widget: "string", required: false}
+              - {label: "Account Name", name: "account_name", widget: "string", required: false}
+              - {label: "Account Number", name: "account_number", widget: "string", required: false}
+              - {label: "Routing Number", name: "routing_number", widget: "string", required: false}
+              - {label: "SWIFT Code", name: "swift_code", widget: "string", required: false}
+              - {label: "Mailing Address", name: "address", widget: "string", required: false}
+
+  - name: "platform"
+    label: "Platform Pages"
+    files:
+      - label: "Maryland Page"
+        name: "maryland"
+        file: "src/maryland.md"
+        fields: &platform_fields
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Layout", name: "layout", widget: "hidden", default: "platform.njk"}
+          - {label: "Description (SEO)", name: "description", widget: "string"}
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - {label: "Kicker", name: "kicker", widget: "string"}
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Lede", name: "lede", widget: "text"}
+              - {label: "Image", name: "image", widget: "image"}
+          - label: "Content Blocks"
+            name: "blocks"
+            widget: "list"
+            types:
+              - label: "Prose"
+                name: "prose"
+                widget: "object"
+                fields:
+                  - {label: "Kicker", name: "kicker", widget: "string"}
+                  - {label: "Title", name: "title", widget: "string"}
+                  - {label: "Paragraphs", name: "paragraphs", widget: "list", field: {label: "Paragraph", name: "paragraph", widget: "text"}}
+              - label: "Image + Text"
+                name: "split"
+                widget: "object"
+                fields:
+                  - {label: "Kicker", name: "kicker", widget: "string"}
+                  - {label: "Title", name: "title", widget: "string"}
+                  - {label: "Image", name: "image", widget: "image"}
+                  - {label: "Image Alt Text", name: "image_alt", widget: "string", required: false}
+                  - {label: "Image on left?", name: "image_first", widget: "boolean", required: false}
+                  - {label: "Paragraphs", name: "paragraphs", widget: "list", field: {label: "Paragraph", name: "paragraph", widget: "text"}}
+              - label: "Spec Grid"
+                name: "specs"
+                widget: "object"
+                fields:
+                  - {label: "Kicker", name: "kicker", widget: "string"}
+                  - {label: "Title", name: "title", widget: "string"}
+                  - {label: "Intro", name: "intro", widget: "text", required: false}
+                  - label: "Items"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - {label: "Index (e.g. 01)", name: "index", widget: "string"}
+                      - {label: "Title", name: "title", widget: "string"}
+                      - {label: "Meta", name: "meta", widget: "string", required: false}
+                      - {label: "Body", name: "body", widget: "text"}
+              - label: "Labeled Rows"
+                name: "rows"
+                widget: "object"
+                fields:
+                  - {label: "Kicker", name: "kicker", widget: "string"}
+                  - {label: "Title", name: "title", widget: "string"}
+                  - {label: "Intro", name: "intro", widget: "text", required: false}
+                  - label: "Items"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - {label: "Label", name: "label", widget: "string"}
+                      - {label: "Title", name: "title", widget: "string", required: false}
+                      - {label: "Body", name: "body", widget: "text"}
+              - label: "Dark Note"
+                name: "note"
+                widget: "object"
+                fields:
+                  - {label: "Kicker", name: "kicker", widget: "string"}
+                  - {label: "Title", name: "title", widget: "string"}
+                  - {label: "Paragraphs", name: "paragraphs", widget: "list", field: {label: "Paragraph", name: "paragraph", widget: "text"}}
+              - label: "Call to Action"
+                name: "cta"
+                widget: "object"
+                fields:
+                  - {label: "Title", name: "title", widget: "string"}
+                  - {label: "Body", name: "body", widget: "text"}
+                  - {label: "Primary Button Label", name: "primary_label", widget: "string", required: false}
+                  - {label: "Primary Button Link", name: "primary_href", widget: "string", required: false}
+                  - {label: "Secondary Button Label", name: "secondary_label", widget: "string", required: false}
+                  - {label: "Secondary Button Link", name: "secondary_href", widget: "string", required: false}
+      - label: "Africa Page"
+        name: "africa"
+        file: "src/africa.md"
+        fields: *platform_fields
+      - label: "Investors Page"
+        name: "investors"
+        file: "src/investors.md"
+        fields: *platform_fields
+      - label: "Climate Finance Page"
+        name: "climate_finance"
+        file: "src/climate-finance.md"
+        fields: *platform_fields
+      - label: "Diaspora Page"
+        name: "diaspora"
+        file: "src/diaspora.md"
+        fields: *platform_fields
+      - label: "Rapid Energy Page"
+        name: "rapid_energy"
+        file: "src/rapid-energy.md"
+        fields: *platform_fields
+      - label: "Climate Voice Page"
+        name: "climate_voice"
+        file: "src/climate-voice.md"
+        fields: *platform_fields

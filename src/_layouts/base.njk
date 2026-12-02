@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>{{ title | default("NorthLite - High-Performance Solar Infrastructure") }}</title>
-    <meta name="description" content="{{ description | default('NorthLite delivers premium commercial and residential solar solutions across the United States. Empowering developments with resilient solar infrastructure.') }}"/>
+    <title>{{ title | default("NorthLite Solar Inc.") }}</title>
+    <meta name="description" content="{{ description | default('NorthLite Solar Inc. is a Maryland-based clean-energy company connecting U.S. technology and capital with African project execution.') }}"/>
     
     <!-- Favicon and App Icons -->
     <link rel="icon" href="/assets/images/cropped-site-icon-scaled-1-32x32.png" sizes="32x32" />
@@ -17,7 +17,7 @@
     
     <!-- Google Icons & Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..700&family=Manrope:wght@300..800&display=swap" rel="stylesheet"/>
     
     <!-- Custom Style Sheet -->
     <link href="/assets/css/style.css" rel="stylesheet"/>
@@ -53,13 +53,13 @@
                         'container-max': '1340px'
                     },
                     fontFamily: {
-                        'display-lg': ['"Plus Jakarta Sans"', 'sans-serif'],
-                        'headline-lg': ['"Plus Jakarta Sans"', 'sans-serif'],
-                        'headline-md': ['"Plus Jakarta Sans"', 'sans-serif'],
-                        'body-lg': ['Inter', 'sans-serif'],
-                        'body-md': ['Inter', 'sans-serif'],
-                        'button': ['"Plus Jakarta Sans"', 'sans-serif'],
-                        'mono': ['Consolas', 'Monaco', 'monospace']
+                        'display-lg': ['Sora', 'sans-serif'],
+                        'headline-lg': ['Sora', 'sans-serif'],
+                        'headline-md': ['Sora', 'sans-serif'],
+                        'body-lg': ['Manrope', 'sans-serif'],
+                        'body-md': ['Manrope', 'sans-serif'],
+                        'button': ['Sora', 'sans-serif'],
+                        'mono': ['Manrope', 'sans-serif'] // ponytail: label class kept, monospace retired
                     }
                 }
             }
@@ -76,7 +76,7 @@
         <div class="max-w-container-max mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
             <div class="flex items-center gap-2">
                 <span class="inline-block w-2 h-2 rounded-full bg-eco-growth animate-pulse"></span>
-                <span class="font-mono text-[11px] uppercase tracking-wider text-surface-variant/90">USA Operations &amp; Commercial Clean Energy Projects</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-surface-variant/90">Silver Spring, Maryland · U.S. headquarters · Ghana execution</span>
             </div>
             <div class="flex items-center gap-6 text-[11px] font-mono">
                 <a href="mailto:care@northlitesolar.com" class="hover:text-primary transition-colors">care@northlitesolar.com</a>
@@ -97,58 +97,66 @@
             </a>
 
             <!-- Desktop Links -->
-            <div class="hidden lg:flex items-center space-x-8">
-                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if page.url == '/' %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/">
-                    Home
-                </a>
-                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if page.url == '/about/' %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/about">
-                    About
-                </a>
+            <div class="hidden xl:flex items-center space-x-5">
+                <a class="nav-link font-body-md text-[13.5px] font-medium tracking-[0.01em] transition-all duration-300 pb-1 border-b {% if page.url == '/' %}border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/">Home</a>
                 <div class="relative group">
-                    <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if '/solutions' in page.url %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %} flex items-center gap-1" href="/solutions">
+                    <a class="nav-link font-body-md text-[13.5px] font-medium tracking-[0.01em] transition-all duration-300 pb-1 border-b {% if page.url == '/solutions/' or page.url == '/rapid-energy/' %}border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %} flex items-center gap-1" href="/solutions">
                         <span>Solutions</span>
-                        <svg class="w-3 h-3 text-secondary group-hover:text-slate-deep transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                     </a>
-                    <div class="absolute left-0 mt-2 w-56 bg-surface shadow-md rounded-sm opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 border border-surface-variant">
-                        <a href="/solutions?tab=on-grid" class="block px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-secondary hover:bg-surface-container-low hover:text-primary transition-colors">On-Grid Systems</a>
-                        <a href="/solutions?tab=off-grid" class="block px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-secondary hover:bg-surface-container-low hover:text-primary transition-colors">Off-Grid Systems</a>
-                        <a href="/solutions?tab=zero-invest" class="block px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-secondary hover:bg-surface-container-low hover:text-primary transition-colors">Zero Investment (PPA)</a>
-                        <a href="/solutions?tab=commercial" class="block px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-secondary hover:bg-surface-container-low hover:text-primary transition-colors">Commercial Scale</a>
+                    <div class="absolute left-0 mt-2 w-56 bg-surface rounded-sm opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 border border-outline-variant/40">
+                        <a href="/solutions" class="block px-4 py-2.5 text-[13.5px] font-body-md font-medium text-secondary hover:bg-surface-container-low hover:text-primary">Smart Solar</a>
+                        <a href="/solutions?tab=smart-home" class="block px-4 py-2.5 text-[13.5px] font-body-md font-medium text-secondary hover:bg-surface-container-low hover:text-primary">Smart Home</a>
+                        <a href="/solutions?tab=smart-ci" class="block px-4 py-2.5 text-[13.5px] font-body-md font-medium text-secondary hover:bg-surface-container-low hover:text-primary">Smart C&amp;I</a>
+                        <a href="/rapid-energy" class="block px-4 py-2.5 text-[13.5px] font-body-md font-medium text-secondary hover:bg-surface-container-low hover:text-primary">Rapid Energy</a>
                     </div>
                 </div>
-                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if page.url == '/impact/' %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/impact">
-                    Impact
-                </a>
-                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if page.url == '/foundation/' %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/foundation">
-                    Foundation
-                </a>
-                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if page.url == '/events/' %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/events">
-                    Events
-                </a>
-                <a class="nav-link font-mono text-[11px] uppercase tracking-wider transition-all duration-300 pb-1 border-b {% if page.url == '/news/' %}active-link border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/news">
-                    News
-                </a>
+                <a class="nav-link font-body-md text-[13.5px] font-medium tracking-[0.01em] transition-all duration-300 pb-1 border-b {% if page.url == '/diaspora/' %}border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/diaspora">Diaspora</a>
+                <a class="nav-link font-body-md text-[13.5px] font-medium tracking-[0.01em] transition-all duration-300 pb-1 border-b {% if page.url == '/africa/' %}border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/africa">Africa</a>
+                <a class="nav-link font-body-md text-[13.5px] font-medium tracking-[0.01em] transition-all duration-300 pb-1 border-b {% if page.url == '/climate-finance/' %}border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/climate-finance">Finance</a>
+                <div class="relative group">
+                    <a class="nav-link font-body-md text-[13.5px] font-medium tracking-[0.01em] transition-all duration-300 pb-1 border-b {% if page.url == '/impact/' or page.url == '/foundation/' %}border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %} flex items-center gap-1" href="/impact">
+                        <span>Impact</span>
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <div class="absolute left-0 mt-2 w-52 bg-surface rounded-sm opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 border border-outline-variant/40">
+                        <a href="/impact" class="block px-4 py-2.5 text-[13.5px] font-body-md font-medium text-secondary hover:bg-surface-container-low hover:text-primary">Solar water program</a>
+                        <a href="/foundation" class="block px-4 py-2.5 text-[13.5px] font-body-md font-medium text-secondary hover:bg-surface-container-low hover:text-primary">Foundation</a>
+                        <a href="/donate" class="block px-4 py-2.5 text-[13.5px] font-body-md font-medium text-secondary hover:bg-surface-container-low hover:text-primary">Donate</a>
+                    </div>
+                </div>
+                <a class="nav-link font-body-md text-[13.5px] font-medium tracking-[0.01em] transition-all duration-300 pb-1 border-b {% if page.url == '/climate-voice/' or page.url == '/events/' %}border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %}" href="/climate-voice">Voice</a>
+                <div class="relative group">
+                    <a class="nav-link font-body-md text-[13.5px] font-medium tracking-[0.01em] transition-all duration-300 pb-1 border-b {% if page.url == '/about/' or page.url == '/maryland/' or page.url == '/investors/' or page.url == '/news/' %}border-current text-primary font-bold{% else %}border-transparent text-secondary hover:text-slate-deep{% endif %} flex items-center gap-1" href="/about">
+                        <span>About</span>
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <div class="absolute right-0 mt-2 w-56 bg-surface rounded-sm opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 border border-outline-variant/40">
+                        <a href="/about" class="block px-4 py-2.5 text-[13.5px] font-body-md font-medium text-secondary hover:bg-surface-container-low hover:text-primary">Company</a>
+                        <a href="/maryland" class="block px-4 py-2.5 text-[13.5px] font-body-md font-medium text-secondary hover:bg-surface-container-low hover:text-primary">Maryland</a>
+                        <a href="/investors" class="block px-4 py-2.5 text-[13.5px] font-body-md font-medium text-secondary hover:bg-surface-container-low hover:text-primary">Investors &amp; partners</a>
+                        <a href="/news" class="block px-4 py-2.5 text-[13.5px] font-body-md font-medium text-secondary hover:bg-surface-container-low hover:text-primary">News</a>
+                        <a href="/events" class="block px-4 py-2.5 text-[13.5px] font-body-md font-medium text-secondary hover:bg-surface-container-low hover:text-primary">Events</a>
+                    </div>
+                </div>
             </div>
 
             <!-- CTA Header Action -->
-            <div class="hidden lg:flex items-center space-x-3">
-                <a class="bg-primary text-pure-white font-mono text-xs uppercase tracking-wider px-5 py-2.5 rounded-sm hover:bg-slate-deep transition-all duration-300 font-bold border border-primary" href="/donate">
-                    Donate
-                </a>
-                <a class="border border-slate-deep text-slate-deep hover:bg-slate-deep hover:text-pure-white font-mono text-xs uppercase tracking-wider px-5 py-2.5 rounded-sm transition-all duration-300 font-bold" href="/contact">
-                    Contact Us
+            <div class="hidden xl:flex items-center">
+                <a class="border border-slate-deep text-slate-deep hover:bg-slate-deep hover:text-pure-white font-body-md text-[13.5px] font-semibold px-5 py-2.5 rounded-sm transition-all duration-300 font-bold" href="/contact">
+                    Contact
                 </a>
             </div>
 
             <!-- Mobile Hamburger Button -->
-            <button id="mobile-menu-btn" aria-label="Toggle Mobile Menu" class="lg:hidden text-slate-deep hover:text-primary p-2 focus:outline-none">
+            <button id="mobile-menu-btn" aria-label="Toggle Mobile Menu" class="xl:hidden text-slate-deep hover:text-primary p-2 focus:outline-none">
                 <span class="material-symbols-outlined text-[28px]">menu</span>
             </button>
         </nav>
     </header>
 
     <!-- Mobile Drawer Overlay -->
-    <div id="mobile-drawer" class="fixed inset-0 bg-slate-deep/80 backdrop-blur-sm z-50 opacity-0 invisible transition-all duration-300 lg:hidden">
+    <div id="mobile-drawer" class="fixed inset-0 bg-slate-deep/80 z-50 opacity-0 invisible transition-all duration-300 xl:hidden">
         <div class="absolute right-0 top-0 bottom-0 w-4/5 max-w-sm bg-pure-white p-6 shadow-xl flex flex-col justify-between overflow-y-auto">
             <div>
                 <div class="flex items-center justify-between pb-6 border-b border-outline-variant/20 mb-6">
@@ -158,48 +166,28 @@
                     </button>
                 </div>
                 
-                <div class="flex flex-col space-y-4 font-mono text-sm uppercase tracking-wider">
-                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary flex items-center gap-3" href="/">
-                        <span class="material-symbols-outlined">home</span>
-                        <span>Home</span>
-                    </a>
-                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary flex items-center gap-3" href="/about">
-                        <span class="material-symbols-outlined">group</span>
-                        <span>About Us</span>
-                    </a>
-                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary flex items-center gap-3" href="/solutions">
-                        <span class="material-symbols-outlined">schema</span>
-                        <span>Solutions</span>
-                    </a>
-                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary flex items-center gap-3" href="/impact">
-                        <span class="material-symbols-outlined">public</span>
-                        <span>Impact</span>
-                    </a>
-                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary flex items-center gap-3" href="/foundation">
-                        <span class="material-symbols-outlined">volunteer_activism</span>
-                        <span>Foundation</span>
-                    </a>
-                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary flex items-center gap-3" href="/events">
-                        <span class="material-symbols-outlined">event</span>
-                        <span>Events</span>
-                    </a>
-                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary flex items-center gap-3" href="/news">
-                        <span class="material-symbols-outlined">article</span>
-                        <span>News</span>
-                    </a>
-                    <a class="py-2 border-b border-outline-variant/10 text-primary font-bold flex items-center gap-3" href="/donate">
-                        <span class="material-symbols-outlined">favorite</span>
-                        <span>Donate</span>
-                    </a>
-                    <a class="py-2 text-primary font-bold flex items-center gap-3" href="/contact">
-                        <span class="material-symbols-outlined">chat</span>
-                        <span>Contact Us</span>
-                    </a>
+                <div class="flex flex-col space-y-1 font-body-md text-base font-medium">
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/">Home</a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/solutions">Smart Solar</a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/rapid-energy">Rapid Energy</a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/diaspora">Diaspora Energy</a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/africa">Africa Projects</a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/climate-finance">Climate Finance</a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/impact">Impact</a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/foundation">Foundation</a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/climate-voice">Climate Voice</a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/maryland">Maryland</a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/investors">Investors &amp; Partners</a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/about">About</a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/news">News</a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/events">Events</a>
+                    <a class="py-2 border-b border-outline-variant/10 text-slate-deep hover:text-primary" href="/donate">Donate</a>
+                    <a class="py-2 text-primary font-bold" href="/contact">Contact</a>
                 </div>
             </div>
 
             <div class="pt-6 border-t border-outline-variant/20">
-                <a class="w-full bg-primary text-pure-white font-mono text-xs uppercase tracking-wider py-3 rounded-sm text-center font-bold block" href="/contact">
+                <a class="w-full bg-primary text-pure-white font-body-md text-sm py-3 rounded-sm text-center font-bold block" href="/contact">
                     Request Consultation
                 </a>
             </div>
@@ -218,7 +206,7 @@
             <div class="flex flex-col items-start">
                 <img alt="NorthLite Logo" class="h-10 w-auto mb-6 brightness-0 invert transition-transform duration-300 hover:scale-105" src="/assets/images/logo.png"/>
                 <p class="font-body-md text-body-md text-surface-variant/80 max-w-xs mb-6 leading-relaxed">
-                    Powering American Businesses &amp; Communities with High-Performance Clean Energy Infrastructure.
+                    Maryland-based clean energy. U.S. capital and technology, African project execution.
                 </p>
                 <!-- Social Channels -->
                 <div class="flex gap-4">
@@ -238,67 +226,25 @@
             <div class="mt-8 md:mt-0">
                 <h4 class="font-button text-primary-container text-xs tracking-[0.2em] uppercase font-bold mb-6">Company</h4>
                 <ul class="space-y-4">
-                    <li>
-                        <a class="group flex items-center font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-all duration-300" href="/">
-                            <span class="material-symbols-outlined text-[16px] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 mr-2 text-primary-container">arrow_forward</span>
-                            <span>Home</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="group flex items-center font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-all duration-300" href="/about">
-                            <span class="material-symbols-outlined text-[16px] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 mr-2 text-primary-container">arrow_forward</span>
-                            <span>About Us</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="group flex items-center font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-all duration-300" href="/solutions">
-                            <span class="material-symbols-outlined text-[16px] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 mr-2 text-primary-container">arrow_forward</span>
-                            <span>Solutions</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="group flex items-center font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-all duration-300" href="/impact">
-                            <span class="material-symbols-outlined text-[16px] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 mr-2 text-primary-container">arrow_forward</span>
-                            <span>Impact</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="group flex items-center font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-all duration-300" href="/contact">
-                            <span class="material-symbols-outlined text-[16px] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 mr-2 text-primary-container">arrow_forward</span>
-                            <span>Contact</span>
-                        </a>
-                    </li>
+                    <li><a class="font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-colors" href="/about">About</a></li>
+                    <li><a class="font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-colors" href="/maryland">Maryland</a></li>
+                    <li><a class="font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-colors" href="/investors">Investors &amp; partners</a></li>
+                    <li><a class="font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-colors" href="/news">News</a></li>
+                    <li><a class="font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-colors" href="/contact">Contact</a></li>
                 </ul>
             </div>
 
             <!-- Column 3: Solutions Directory -->
             <div class="mt-8 lg:mt-0">
-                <h4 class="font-button text-primary-container text-xs tracking-[0.2em] uppercase font-bold mb-6">Solutions</h4>
+                <h4 class="font-button text-primary-container text-xs tracking-[0.2em] uppercase font-bold mb-6">Platform</h4>
                 <ul class="space-y-4">
-                    <li>
-                        <a class="group flex items-center font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-all duration-300" href="/solutions?tab=on-grid">
-                            <span class="material-symbols-outlined text-[16px] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 mr-2 text-primary-container">arrow_forward</span>
-                            <span>On-Grid Systems</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="group flex items-center font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-all duration-300" href="/solutions?tab=off-grid">
-                            <span class="material-symbols-outlined text-[16px] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 mr-2 text-primary-container">arrow_forward</span>
-                            <span>Off-Grid Systems</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="group flex items-center font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-all duration-300" href="/solutions?tab=zero-invest">
-                            <span class="material-symbols-outlined text-[16px] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 mr-2 text-primary-container">arrow_forward</span>
-                            <span>Zero Investment (PPA)</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="group flex items-center font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-all duration-300" href="/solutions?tab=commercial">
-                            <span class="material-symbols-outlined text-[16px] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 mr-2 text-primary-container">arrow_forward</span>
-                            <span>Commercial Scale</span>
-                        </a>
-                    </li>
+                    <li><a class="font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-colors" href="/solutions">Smart Solar</a></li>
+                    <li><a class="font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-colors" href="/rapid-energy">Rapid Energy</a></li>
+                    <li><a class="font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-colors" href="/diaspora">Diaspora Energy</a></li>
+                    <li><a class="font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-colors" href="/africa">Africa Projects</a></li>
+                    <li><a class="font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-colors" href="/climate-finance">Climate Finance</a></li>
+                    <li><a class="font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-colors" href="/impact">Impact</a></li>
+                    <li><a class="font-body-md text-body-md text-surface-variant/70 hover:text-primary-container transition-colors" href="/climate-voice">Climate Voice</a></li>
                 </ul>
             </div>
 
@@ -335,10 +281,10 @@
         <div class="border-t border-outline/10 pt-8 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="flex flex-col items-center md:items-start gap-1">
                 <p class="font-body-md text-body-md text-surface-variant/60 text-sm text-center md:text-left">
-                    &copy; 2026 NorthLite Inc. All rights reserved.
+                    &copy; 2026 NorthLite Solar Inc. All rights reserved.
                 </p>
                 <p class="font-body-md text-body-md text-surface-variant/40 text-xs text-center md:text-left">
-                    High-Performance Solar Infrastructure across the United States.
+                    Silver Spring, Maryland. Clean energy across the United States and Africa.
                 </p>
             </div>
             <div class="flex gap-6 mt-2 md:mt-0">
