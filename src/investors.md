@@ -6,7 +6,7 @@ hero:
   kicker: "Inquiries"
   title: "A documented way in."
   lede: "Partnerships, technical collaboration, and capital introductions use one path: a written inquiry, a fit review, and materials shared only when the recipient is allowed to receive them."
-  image: "/assets/images/OPERATIONS-MAINTENANCE-1.jpg.jpeg"
+  image: "/assets/images/art/data-room.svg"
 blocks:
   - type: note
     kicker: "Read this first"

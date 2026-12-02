@@ -6,7 +6,7 @@ hero:
   kicker: "Climate voice"
   title: "African climate resilience, from project evidence."
   lede: "NorthLite speaks on energy access, adaptation, distributed resilience, water-energy-food linkages, women's productive use, and the financing gap facing African commercial and industrial solar."
-  image: "/assets/images/ENGINEERING-scaled.jpg.jpeg"
+  image: "/assets/images/art/climate-voice-broadcast.svg"
 blocks:
   - type: prose
     kicker: "Stance"

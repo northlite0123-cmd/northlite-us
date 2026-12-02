@@ -2,6 +2,7 @@ module.exports = function(eleventyConfig) {
   // Passthrough copy for assets
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/admin");
+  eleventyConfig.addPassthroughCopy("src/_redirects"); // Netlify redirects
 
   // Output settings
   return {

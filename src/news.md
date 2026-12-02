@@ -5,7 +5,7 @@ description: "Launch updates, technical notes, project milestones, and climate c
 hero:
   title: "News & Insights"
   subtitle: "Launch updates, technical notes, project milestones, policy commentary, and impact stories that have a file behind them."
-  image: "/assets/images/q4a1292.png"
+  image: "/assets/images/art/news-layout.svg"
 intro:
   heading: "Notes from the platform"
   body: "This is where NorthLite publishes launch updates, technical articles, project milestones, policy commentary, and verified impact stories. Figures appear here only after they are substantiated. The Q2 2027 Silver Spring launch is the current editorial frame."

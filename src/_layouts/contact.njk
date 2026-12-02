@@ -127,6 +127,23 @@ layout: "base.njk"
 
     </div>
 
+    {% if env.CAL_COM_USERNAME and 'YOUR_' not in env.CAL_COM_USERNAME %}
+    <!-- Cal.com inline scheduler -->
+    <section id="schedule" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-20 reveal">
+        <span class="font-mono text-xs text-primary uppercase tracking-widest mb-2 block font-bold">Schedule</span>
+        <h2 class="font-headline-md text-2xl text-slate-deep font-bold mb-2">Book a 30-minute consultation</h2>
+        <p class="font-body-md text-sm text-secondary mb-6 max-w-2xl">Pick a time with the Silver Spring desk to discuss a project, the diaspora service, or a partnership.</p>
+        <div id="cal-inline" class="w-full min-h-[640px] border border-outline-variant/30 rounded-sm overflow-auto bg-pure-white">
+            <noscript><a href="https://cal.com/{{ env.CAL_COM_USERNAME }}/30min">Open the booking page</a></noscript>
+        </div>
+    </section>
+    <script type="text/javascript">
+        (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", { origin: "https://cal.com" });
+        Cal("inline", { elementOrSelector: "#cal-inline", calLink: "{{ env.CAL_COM_USERNAME }}/30min", layout: "month_view" });
+    </script>
+    {% endif %}
+
     <script type="text/javascript">
         document.addEventListener('DOMContentLoaded', function () {
             const interest = new URLSearchParams(window.location.search).get('interest');

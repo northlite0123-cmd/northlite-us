@@ -53,7 +53,7 @@ blocks:
   - type: split
     kicker: "Diaspora and institutions"
     title: "Same execution standard, two front doors."
-    image: "/assets/images/IMG_0108-scaled.jpg.jpeg"
+    image: "/assets/images/d1ba0c7e-5961-48e8-a714-2032249efd33.jpg.jpeg"
     image_alt: "NorthLite field work on a community energy site"
     paragraphs:
       - "U.S.-based owners of homes, businesses, and institutions in Africa start at the Diaspora Energy Desk. The scope, the budget, and the milestones are documented in Maryland. The survey and the build happen in-country."

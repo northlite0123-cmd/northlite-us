@@ -5,7 +5,7 @@ description: "Support NorthLite's separated solar water and irrigation program. 
 hero:
   title: "Fund a solar water unit"
   subtitle: "Potable water, women-led irrigation, and the training that keeps the system in service."
-  image: "/assets/images/nL-fl1-915x1024.png"
+  image: "/assets/images/art/donate-restricted-fund.svg"
 intro:
   heading: "Restricted funds, named units"
   body: "Gifts to the charitable program are restricted to the solar water and irrigation work. The gift agreement states how overhead is treated before money moves. Suggested amounts below are conversation starters for a unit, not a price list for a named community. Pilot sites are chosen against beneficiary criteria and site validation."

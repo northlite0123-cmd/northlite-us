@@ -3,7 +3,7 @@ layout: "about.njk"
 title: "About Us"
 hero:
   title: "A Maryland company with a Ghana operating history."
-  image: "/assets/images/ENGINEERING-scaled.jpg.jpeg"
+  image: "/assets/images/IMG_0108-scaled.jpg.jpeg"
 quote:
   text: "NorthLite Solar Inc. connects clean-energy technology, capital, and markets to deliver resilient energy solutions and measurable climate impact across the United States and Africa."
   author: "NorthLite Solar Inc."
@@ -33,21 +33,21 @@ divisions:
   description: "Three units. The U.S. company holds the customer and capital interface. The African network holds execution."
   list:
     - title: "Smart solar and storage"
-      image: "/assets/images/Q4A1292-1-scaled.jpg.jpeg"
+      image: "/assets/images/art/smart-solar-storage.svg"
       icon: "solar_power"
       description: "Turnkey EPC, Smart Home, and Smart C&I. Commercial and industrial energy systems with monitoring, resilience, and a partner installation model in Maryland."
       points:
         - "Smart Home and Smart C&I"
         - "Partner field delivery"
     - title: "Africa and diaspora"
-      image: "/assets/images/IMG_0108-scaled.jpg.jpeg"
+      image: "/assets/images/art/us-ghana-globe.svg"
       icon: "public"
       description: "Project development in Ghana and selected African markets, plus a Silver Spring desk for U.S.-based Ghanaians and the wider African diaspora."
       points:
         - "Diaspora Energy Desk"
         - "Local execution since 2009"
     - title: "Capital, water, and voice"
-      image: "/assets/images/PROJECT-FINANCE.jpeg"
+      image: "/assets/images/art/capital-water-voice.svg"
       icon: "account_balance"
       description: "A counsel-gated climate-finance platform, a separated nonprofit for solar water and irrigation, and an evidence-based climate voice."
       points:

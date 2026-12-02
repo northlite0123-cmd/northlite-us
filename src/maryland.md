@@ -6,7 +6,7 @@ hero:
   kicker: "8070 Georgia Avenue, Suite 204"
   title: "Silver Spring is the U.S. headquarters."
   lede: "NorthLite Solar Inc. has been established in Montgomery County since October 2024. Q2 2027 is when the platform starts operating in public: products, partnerships, capital structure, diaspora service, and a climate voice."
-  image: "/assets/images/homepage.jpg.jpeg"
+  image: "/assets/images/art/maryland-skyline.svg"
 blocks:
   - type: prose
     kicker: "Role of the office"

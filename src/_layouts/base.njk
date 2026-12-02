@@ -288,8 +288,8 @@
                 </p>
             </div>
             <div class="flex gap-6 mt-2 md:mt-0">
-                <a href="#" class="font-body-md text-body-md text-surface-variant/60 hover:text-primary-container text-xs transition-colors duration-300">Privacy Policy</a>
-                <a href="#" class="font-body-md text-body-md text-surface-variant/60 hover:text-primary-container text-xs transition-colors duration-300">Terms of Service</a>
+                <a href="/privacy/" class="font-body-md text-body-md text-surface-variant/60 hover:text-primary-container text-xs transition-colors duration-300">Privacy Policy</a>
+                <a href="/terms/" class="font-body-md text-body-md text-surface-variant/60 hover:text-primary-container text-xs transition-colors duration-300">Terms of Service</a>
             </div>
         </div>
     </footer>
@@ -307,5 +307,9 @@
         });
       }
     </script>
+    {% if env.HUBSPOT_PORTAL_ID and 'YOUR_' not in env.HUBSPOT_PORTAL_ID %}
+    <!-- HubSpot chat and tracking -->
+    <script type="text/javascript" id="hs-script-loader" async defer src="https://js.hs-scripts.com/{{ env.HUBSPOT_PORTAL_ID }}.js"></script>
+    {% endif %}
 </body>
 </html>

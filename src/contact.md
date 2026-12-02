@@ -5,7 +5,7 @@ description: "Contact NorthLite Solar Inc. in Silver Spring for smart solar, the
 hero:
   title: "Contact"
   subtitle: "Silver Spring desk for products, diaspora projects, donor partnerships, and institutional introductions."
-  image: "/assets/images/PROJECT-CONSTRUCTION.jpeg"
+  image: "/assets/images/nL-fl1-915x1024.png"
 header:
   tagline: "Silver Spring"
   title: "Write to the desk that owns the work."

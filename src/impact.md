@@ -5,7 +5,7 @@ description: "A separated nonprofit program for solar water pumping and producti
 hero:
   title: "Solar water and productive use"
   subtitle: "A charitable program for potable water and irrigation, kept separate from commercial operations."
-  image: "/assets/images/nL-fl1-915x1024.png"
+  image: "/assets/images/art/water-crops-hero.svg"
 intro:
   heading: "Measured community impact"
   body: "NorthLite's nonprofit program funds solar-powered borehole and water-pumping systems for potable water and productive-use irrigation. Priority goes to underserved rural communities and women farmers in Ghana. The outcome donors should be able to inspect is reliable water, productive hours, irrigated acreage, a path to farmer income, less diesel dependence, and equipment that local people maintain. Pilot communities proceed when a grant is awarded and the site is validated. Counts of people reached are published from commissioning records, not as advance totals."
@@ -14,7 +14,7 @@ pillars:
   list:
     - title: "Potable water"
       icon: "water"
-      image: "/assets/images/nL-fl2-915x1024.png"
+      image: "/assets/images/art/water-uptime-meter.svg"
       description: "A solar pumping system for drinking water, specified to the community, with a local caretaker plan and a monitoring method."
       points:
         - "Beneficiary criteria are written before a site is selected."
@@ -22,7 +22,7 @@ pillars:
         - "Uptime is measured after commissioning through operations and monitoring."
     - title: "Women-led irrigation"
       icon: "agriculture"
-      image: "/assets/images/img_0108.png"
+      image: "/assets/images/art/sprinkler-field.svg"
       description: "Productive-use irrigation for farming clusters, with a design target that at least 70 percent of productive-use farmer beneficiaries are women."
       points:
         - "Irrigated acreage and productive hours are recorded against a baseline."
@@ -30,7 +30,7 @@ pillars:
         - "Diesel displacement is described for the pumps the project actually replaces."
     - title: "Local capacity and reporting"
       icon: "school"
-      image: "/assets/images/IMG_0108-scaled.jpg.jpeg"
+      image: "/assets/images/art/impact-report-chart.svg"
       description: "Training, operations and maintenance, and a donor report for every funded project."
       points:
         - "Local caretakers and operators are trained as part of commissioning."
