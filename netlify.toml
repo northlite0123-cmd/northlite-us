@@ -1,0 +1,9 @@
+# Netlify build settings (kept in the repo so the dashboard cannot drift)
+[build]
+  command = "npm run build"   # compiles Tailwind (tw.css), then runs Eleventy
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Redirects also live in src/_redirects (copied to _site); Vercel uses vercel.json
