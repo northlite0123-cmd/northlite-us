@@ -3,22 +3,18 @@ layout: "base.njk"
 ---
 <main class="pt-[72px] md:pt-[80px] bg-background">
 
-    <section class="relative h-[48vh] min-h-[380px] flex items-end overflow-hidden border-b border-outline-variant/20">
-        <div class="absolute inset-0 z-0">
-            <img alt="{{ hero.title }}" class="w-full h-full object-cover object-center" src="{{ hero.image }}"/>
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-deep via-slate-deep/75 to-slate-deep/35"></div>
-        </div>
-        <div class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-12 md:pb-16 pt-28">
-            <p class="font-mono text-[11px] text-primary uppercase tracking-widest mb-4">{{ hero.kicker }}</p>
-            <h1 class="font-display-lg text-4xl md:text-5xl text-pure-white max-w-4xl leading-tight font-bold tracking-tight">{{ hero.title }}</h1>
-            <p class="font-body-lg text-base md:text-lg text-surface-variant max-w-3xl mt-5 leading-relaxed">{{ hero.lede }}</p>
-        </div>
-    </section>
+    <!-- Hero -->
+    {% set h_kicker = hero.kicker %}
+    {% set h_title = hero.title %}
+    {% set h_body = hero.lede %}
+    {% set h_image = hero.image %}
+    {% set h_fit = hero.image_fit %}
+    {% include "hero.njk" %}
 
     {% for block in blocks %}
     {% if block.type == "prose" %}
-    <section class="py-20 px-margin-mobile md:px-margin-desktop border-t border-outline-variant/20 {% if loop.index is odd %}bg-surface{% else %}bg-surface-container-low{% endif %}">
-        <div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+    <section class="py-20 border-t border-outline-variant/20 {% if loop.index is odd %}bg-surface{% else %}bg-surface-container-low{% endif %}">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div class="lg:col-span-4">
                 <span class="font-mono text-[11px] text-primary uppercase tracking-widest block mb-3">{{ block.kicker }}</span>
                 <h2 class="font-headline-lg text-3xl text-slate-deep font-bold leading-tight">{{ block.title }}</h2>
@@ -32,11 +28,11 @@ layout: "base.njk"
     </section>
 
     {% elif block.type == "split" %}
-    <section class="py-20 px-margin-mobile md:px-margin-desktop border-t border-outline-variant/20 bg-surface">
-        <div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <section class="py-20 border-t border-outline-variant/20 bg-surface">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div class="{% if block.image_first %}order-1{% else %}order-1 lg:order-2{% endif %}">
-                <div class="h-[360px] border border-outline-variant/30 overflow-hidden">
-                    <img alt="{{ block.image_alt | default(block.title) }}" class="w-full h-full object-cover" src="{{ block.image }}"/>
+                <div class="h-[360px] rounded-2xl border border-outline-variant/30 overflow-hidden">
+                    <img alt="{{ block.image_alt | default(block.title) }}" class="nl-zoom w-full h-full object-cover" src="{{ block.image }}"/>
                 </div>
             </div>
             <div class="{% if block.image_first %}order-2{% else %}order-2 lg:order-1{% endif %}">
@@ -50,8 +46,8 @@ layout: "base.njk"
     </section>
 
     {% elif block.type == "specs" %}
-    <section class="py-20 px-margin-mobile md:px-margin-desktop border-t border-outline-variant/20 bg-surface-container-low">
-        <div class="max-w-container-max mx-auto">
+    <section class="py-20 border-t border-outline-variant/20 bg-surface-container-low">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
             <div class="mb-12 max-w-3xl">
                 <span class="font-mono text-[11px] text-primary uppercase tracking-widest block mb-3">{{ block.kicker }}</span>
                 <h2 class="font-headline-lg text-3xl text-slate-deep font-bold">{{ block.title }}</h2>
@@ -59,9 +55,9 @@ layout: "base.njk"
                 <p class="font-body-md text-base text-secondary mt-4 leading-relaxed max-w-[68ch]">{{ block.intro }}</p>
                 {% endif %}
             </div>
-            <div class="tech-grid grid grid-cols-1 md:grid-cols-2 {% if block.items.length > 4 %}lg:grid-cols-3{% endif %}">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 {% if block.items.length == 3 or block.items.length > 4 %}lg:grid-cols-3{% endif %}">
                 {% for item in block.items %}
-                <div class="tech-grid-cell flex flex-col justify-start">
+                <div class="nl-card rounded-2xl border border-outline-variant bg-surface p-8 flex flex-col justify-start">
                     <div class="font-mono text-[11px] text-primary uppercase tracking-widest mb-4">
                         {{ item.index }}. {{ item.title }}
                     </div>
@@ -76,8 +72,8 @@ layout: "base.njk"
     </section>
 
     {% elif block.type == "rows" %}
-    <section class="py-20 px-margin-mobile md:px-margin-desktop border-t border-outline-variant/20 bg-surface">
-        <div class="max-w-container-max mx-auto">
+    <section class="py-20 border-t border-outline-variant/20 bg-surface">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
             <div class="mb-10 max-w-3xl">
                 <span class="font-mono text-[11px] text-primary uppercase tracking-widest block mb-3">{{ block.kicker }}</span>
                 <h2 class="font-headline-lg text-3xl text-slate-deep font-bold">{{ block.title }}</h2>
@@ -85,7 +81,7 @@ layout: "base.njk"
                 <p class="font-body-md text-base text-secondary mt-4 leading-relaxed max-w-[68ch]">{{ block.intro }}</p>
                 {% endif %}
             </div>
-            <div class="border border-outline-variant/30 bg-pure-white">
+            <div class="rounded-2xl overflow-hidden border border-outline-variant bg-pure-white">
                 {% for item in block.items %}
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 px-6 py-6 border-b border-outline-variant/20 last:border-b-0">
                     <div class="md:col-span-3">
@@ -104,8 +100,8 @@ layout: "base.njk"
     </section>
 
     {% elif block.type == "note" %}
-    <section class="py-16 px-margin-mobile md:px-margin-desktop border-t border-outline-variant/20 bg-slate-deep text-pure-white">
-        <div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <section class="py-16 border-t border-outline-variant/20 bg-slate-deep text-pure-white">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div class="lg:col-span-4">
                 <span class="font-mono text-[11px] text-primary-fixed uppercase tracking-widest block mb-3">{{ block.kicker }}</span>
                 <h2 class="font-headline-lg text-2xl md:text-3xl font-bold leading-tight">{{ block.title }}</h2>
@@ -119,18 +115,18 @@ layout: "base.njk"
     </section>
 
     {% elif block.type == "cta" %}
-    <section class="py-20 px-margin-mobile md:px-margin-desktop border-t border-outline-variant/20 bg-primary text-pure-white">
-        <div class="max-w-container-max mx-auto flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+    <section class="py-20 border-t border-outline-variant/20 bg-primary text-pure-white">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
             <div class="max-w-2xl">
                 <h2 class="font-display-lg text-3xl md:text-4xl font-bold tracking-tight">{{ block.title }}</h2>
                 <p class="mt-4 text-base text-white/90 leading-relaxed max-w-[62ch]">{{ block.body }}</p>
             </div>
             <div class="flex flex-wrap gap-3">
                 {% if block.primary_href %}
-                <a href="{{ block.primary_href }}" class="bg-slate-deep text-pure-white font-mono text-[11px] uppercase tracking-wider px-5 py-3 rounded-sm hover:bg-slate-800 transition-all">{{ block.primary_label }}</a>
+                <a href="{{ block.primary_href }}" class="bg-slate-deep text-pure-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-slate-deep/85 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{{ block.primary_label }}</a>
                 {% endif %}
                 {% if block.secondary_href %}
-                <a href="{{ block.secondary_href }}" class="border border-white/40 text-pure-white font-mono text-[11px] uppercase tracking-wider px-5 py-3 rounded-sm hover:bg-white/10 transition-all">{{ block.secondary_label }}</a>
+                <a href="{{ block.secondary_href }}" class="border border-white/40 text-pure-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-white/10 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{{ block.secondary_label }}</a>
                 {% endif %}
             </div>
         </div>

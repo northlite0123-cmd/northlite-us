@@ -1,0 +1,37 @@
+{#- Shared page hero, "split editorial". Set before including:
+    h_kicker, h_title, h_body (optional), h_image, h_alt (optional; else front matter hero.image_alt; else empty = decorative, never the H1 again), h_fit (optional img fit classes, e.g. cut-outs on white),
+    h_primary_label/h_primary_href, h_secondary_label/h_secondary_href (optional), h_home (true on the home page).
+    Text always sits on cream; the photo lives in its own white-bezel frame. SVG art (the world map) is shown whole at its natural ratio. -#}
+{%- set nlh_svg = h_image and h_image.endsWith(".svg") -%}
+<section class="relative overflow-hidden bg-background">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid lg:grid-cols-12 gap-10 md:gap-12 xl:gap-16 items-center {% if h_home %}pt-28 pb-16 md:pt-32 md:pb-24{% else %}pt-10 pb-16 md:pt-16 md:pb-20{% endif %}">
+
+        <div class="{% if h_home %}lg:col-span-7{% else %}lg:col-span-6{% endif %} reveal">
+            {% if h_kicker %}
+            <p class="font-mono text-xs uppercase tracking-[0.14em] font-bold text-primary mb-5 md:mb-6">{{ h_kicker | safe }}</p>
+            {% endif %}
+            <h1 class="font-display-lg text-slate-deep font-semibold tracking-[-0.025em] [text-wrap:balance] {% if h_home %}text-[32px] leading-[1.1] sm:text-5xl lg:text-[44px] xl:text-[58px] lg:leading-[1.05]{% else %}text-[32px] leading-[1.1] sm:text-[42px] xl:text-[50px] lg:leading-[1.06]{% endif %}">{{ h_title }}</h1>
+            {% if h_body %}<p class="font-body-lg text-base md:text-[17px] text-secondary mt-6 max-w-[62ch] leading-[1.7] [text-wrap:pretty]">{{ h_body }}</p>{% endif %}
+            {% if h_primary_label %}
+            <div class="flex flex-wrap gap-3 mt-8 md:mt-9">
+                <a href="{{ h_primary_href }}" class="group inline-flex items-center gap-2.5 rounded-full bg-primary text-pure-white font-mono text-xs font-bold uppercase tracking-wider pl-6 pr-5 py-3.5 hover:bg-slate-deep transition-colors">
+                    {{ h_primary_label }}
+                    <svg class="w-4 h-4 transition-transform motion-safe:group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                </a>
+                {% if h_secondary_label %}<a href="{{ h_secondary_href }}" class="inline-flex items-center rounded-full border border-outline bg-pure-white text-slate-deep font-mono text-xs font-bold uppercase tracking-wider px-6 py-3.5 hover:border-slate-deep hover:bg-surface-container-low transition-colors">{{ h_secondary_label }}</a>{% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="{% if h_home %}lg:col-span-5{% else %}lg:col-span-6{% endif %} reveal relative">
+            {#- Logo ray ring rising behind the frame's top-right corner (original logo colours) -#}
+            <img src="/assets/images/brand/northlite-mark-color.svg" alt="" aria-hidden="true" class="pointer-events-none select-none absolute z-0 w-28 -top-6 -right-1 md:w-52 md:-top-14 md:-right-6 xl:-right-14"/>
+            <div class="relative z-10 rounded-[2rem] bg-surface p-2 ring-1 ring-outline-variant shadow-[0_28px_56px_-32px_rgba(43,32,38,0.32)]">
+                <div class="relative overflow-hidden rounded-[1.5rem] {% if not nlh_svg %}{% if h_home %}aspect-[4/3] xl:aspect-[5/4]{% else %}aspect-[16/10]{% endif %}{% endif %}">
+                    <img alt="{{ h_alt or hero.image_alt or '' }}" src="{{ h_image }}"{% if h_home %} fetchpriority="high"{% endif %} class="{% if nlh_svg %}block w-full h-auto{% else %}nl-zoom absolute inset-0 w-full h-full {{ h_fit or "object-cover object-[50%_25%]" }}{% endif %}"/>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

@@ -1,7 +1,8 @@
 ---
 layout: platform.njk
 title: "Climate Finance"
-description: "NorthLite's climate-finance thesis for bankable African distributed energy. This page describes governance and project criteria. It is not an offer to sell securities."
+seo_title: "Climate Finance for African Solar | NorthLite Solar"
+description: "NorthLite's climate finance thesis for bankable African solar and storage, starting with Ghana C&I. Governance and project criteria, not a securities offer."
 hero:
   kicker: "Capital platform"
   title: "Climate finance for bankable African assets."

@@ -1,6 +1,8 @@
 ---
 layout: "about.njk"
 title: "About Us"
+seo_title: "About NorthLite Solar | Maryland HQ, Ghana Since 2009"
+description: "NorthLite Solar Inc. is a Maryland clean-energy company built on a renewable-energy business operating in Ghana since 2009. Meet the team and how we work."
 hero:
   title: "A Maryland company with a Ghana operating history."
   image: "/assets/images/IMG_0108-scaled.jpg.jpeg"
@@ -33,21 +35,21 @@ divisions:
   description: "Three units. The U.S. company holds the customer and capital interface. The African network holds execution."
   list:
     - title: "Smart solar and storage"
-      image: "/assets/images/art/smart-solar-storage.svg"
+      image: "/assets/images/photos/smart-solar-storage.jpg"
       icon: "solar_power"
       description: "Turnkey EPC, Smart Home, and Smart C&I. Commercial and industrial energy systems with monitoring, resilience, and a partner installation model in Maryland."
       points:
         - "Smart Home and Smart C&I"
         - "Partner field delivery"
     - title: "Africa and diaspora"
-      image: "/assets/images/art/us-ghana-globe.svg"
+      image: "/assets/images/photos/us-ghana-globe.jpg"
       icon: "public"
       description: "Project development in Ghana and selected African markets, plus a Silver Spring desk for U.S.-based Ghanaians and the wider African diaspora."
       points:
         - "Diaspora Energy Desk"
         - "Local execution since 2009"
     - title: "Capital, water, and voice"
-      image: "/assets/images/art/capital-water-voice.svg"
+      image: "/assets/images/photos/capital-water-voice.jpg"
       icon: "account_balance"
       description: "A counsel-gated climate-finance platform, a separated nonprofit for solar water and irrigation, and an evidence-based climate voice."
       points:

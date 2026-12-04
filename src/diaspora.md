@@ -1,12 +1,14 @@
 ---
 layout: platform.njk
 title: "Diaspora Energy Services"
-description: "A Maryland-managed service for U.S.-based Ghanaians and the wider African diaspora to develop, finance, install, monitor, and maintain energy projects in Africa."
+seo_title: "Diaspora Solar for Ghana and Africa | NorthLite Solar"
+description: "Maryland-managed energy service for U.S.-based Ghanaians and the African diaspora to develop, finance, install, monitor, and maintain solar projects in Africa."
+og_image: "/assets/images/photos/diaspora-map-arc.jpg"
 hero:
   kicker: "Diaspora Energy Desk · Silver Spring"
   title: "Energy projects in Africa, managed from Maryland."
   lede: "NorthLite provides U.S.-based Ghanaians and the wider African diaspora with a single accountable path for homes, businesses, farms, institutions, and community assets in Ghana and other African markets."
-  image: "/assets/images/pic-898989.png"
+  image: "/assets/images/photos/world-map-us-ghana.svg"
 blocks:
   - type: prose
     kicker: "The service"

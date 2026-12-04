@@ -1,12 +1,14 @@
 ---
 layout: platform.njk
 title: "Africa Projects"
-description: "NorthLite's African execution network: commercial and industrial solar, off-grid systems, and productive-use energy, with Ghana as the home market since 2009."
+seo_title: "Solar Projects in Ghana and Africa | NorthLite Solar"
+description: "Commercial and industrial solar, off-grid systems, and productive-use energy in Ghana and selected African markets, delivered by NorthLite's network since 2009."
 hero:
   kicker: "Execution engine"
   title: "Projects in Ghana and selected African markets."
   lede: "Design, procurement, installation, and maintenance stay with NorthLite's African operating network. Maryland holds the customer relationship, the contract interface, and the reporting."
-  image: "/assets/images/PROJECT-CONSTRUCTION.jpeg"
+  image: "/assets/images/hero_solar.jpg"
+  image_alt: "Aerial view of a Ghanaian town with a rooftop solar array on a commercial building"
 blocks:
   - type: prose
     kicker: "Since 2009"

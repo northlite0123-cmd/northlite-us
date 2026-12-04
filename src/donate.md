@@ -1,11 +1,12 @@
 ---
 layout: "donate.njk"
 title: "Donate"
-description: "Support NorthLite's separated solar water and irrigation program. Restricted-fund wire details are issued after a donor conversation."
+seo_title: "Donate: Fund a Solar Water Unit | NorthLite Solar"
+description: "Fund a solar water unit. Restricted gifts support potable water, women-led irrigation, and caretaker training. Wire details follow a donor conversation."
 hero:
   title: "Fund a solar water unit"
   subtitle: "Potable water, women-led irrigation, and the training that keeps the system in service."
-  image: "/assets/images/art/donate-restricted-fund.svg"
+  image: "/assets/images/photos/donate-restricted-fund.jpg"
 intro:
   heading: "Restricted funds, named units"
   body: "Gifts to the charitable program are restricted to the solar water and irrigation work. The gift agreement states how overhead is treated before money moves. Suggested amounts below are conversation starters for a unit, not a price list for a named community. Pilot sites are chosen against beneficiary criteria and site validation."

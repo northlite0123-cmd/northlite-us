@@ -1,7 +1,7 @@
 ---
 layout: "page.njk"
 title: "Terms of Service"
-description: "Terms that apply to the use of the NorthLite Solar Inc. website."
+description: "Terms for using the NorthLite Solar Inc. website: information only, no offer of securities, product certification status, donations, and acceptable use."
 permalink: "/terms/"
 ---
 

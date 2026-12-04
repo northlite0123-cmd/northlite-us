@@ -2,7 +2,10 @@
 layout: "base.njk"
 transparent_header: false
 ---
-<div class="pt-32 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto prose prose-lg prose-slate max-w-3xl">
-    <h1>{{ title }}</h1>
-    {{ content | safe }}
-</div>
+<section class="pt-28 md:pt-36 pb-20 px-margin-mobile md:px-margin-desktop">
+    {# ponytail: brand prose colours via the typography plugin's CSS vars, no extra CSS file #}
+    <article class="max-w-3xl mx-auto bg-surface rounded-2xl border border-outline-variant p-6 sm:p-10 md:p-14 prose md:prose-lg [--tw-prose-body:#4A3B41] [--tw-prose-headings:#2B2026] [--tw-prose-bold:#2B2026] [--tw-prose-links:#B4453F] [--tw-prose-bullets:#F28182] [--tw-prose-counters:#6B5E5C] [--tw-prose-hr:#E8D9CF] [--tw-prose-quotes:#2B2026] [--tw-prose-quote-borders:#F6B282] prose-headings:font-display-lg prose-headings:tracking-tight prose-a:underline-offset-4 prose-a:decoration-primary/40 hover:prose-a:decoration-primary">
+        <h1>{{ title }}</h1>
+        {{ content | safe }}
+    </article>
+</section>

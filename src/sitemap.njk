@@ -1,0 +1,16 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+{%- set site = env.SITE_URL | replace(r/\/+$/, "") -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all %}
+{%- if item.url and not item.data.noindex and not ("/admin/" in item.url) and not ("hero-lab" in item.url) %}
+  <url>
+    <loc>{{ site }}{{ item.url }}</loc>
+    <lastmod>{{ item.date.toISOString().slice(0, 10) }}</lastmod>
+  </url>
+{%- endif %}
+{%- endfor %}
+</urlset>

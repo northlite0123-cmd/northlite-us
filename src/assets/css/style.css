@@ -1,7 +1,12 @@
 /* Custom styling overrides and enhancements for NorthLite Solar */
 
-html {
-  scroll-behavior: smooth;
+/* ---------- Motion system: subtle, quick, never perpetual ---------- */
+:root { --nl-ease: cubic-bezier(.16, 1, .3, 1); }
+
+/* In-page anchors clear the fixed header; smooth only when motion is welcome */
+html { scroll-padding-top: 96px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 /* Custom Scrollbar for premium feel */
@@ -9,73 +14,68 @@ html {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f7f9fb;
+  background: #FBF4EE;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #EBCFC2;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #E0A898;
 }
 
-/* Subtle Hero Image Zoom Animation */
-@keyframes subtleZoom {
-  0% {
-    transform: scale(1) translate(0, 0);
-  }
-  100% {
-    transform: scale(1.04) translate(0, 0);
-  }
+/* Scroll reveal. Hidden only when <html class="js"> (set in base.njk) so no-JS shows everything.
+   common.js adds .is-visible (with an auto-stagger --nl-delay), then drops .reveal once done
+   so the element's own hover transitions (nl-card etc.) take over again. */
+html.js .reveal {
+  transition: opacity .65s var(--nl-ease) var(--nl-delay, 0ms), transform .65s var(--nl-ease) var(--nl-delay, 0ms);
 }
-.active-slide img {
-  animation: subtleZoom 25s ease-in-out infinite alternate;
-}
-
-/* Scroll reveal animations using Intersection Observer - easeOutQuart */
-.reveal {
+html.js .reveal:not(.is-visible) {
   opacity: 0;
-  transform: translateY(24px) scale(0.98);
-  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-  will-change: transform, opacity;
+  transform: translateY(14px);
+}
+/* Failsafe: if common.js never runs (404, error), show content after 3s. common.js adds .nl-motion to disarm it. */
+html.js:not(.nl-motion) .reveal { animation: nl-show 0s 3s forwards; }
+@keyframes nl-show { to { opacity: 1; transform: none; } }
+
+/* Cards: gentle lift + soft warm shadow. html prefix outranks Tailwind's transition-all on the same element. */
+html .nl-card {
+  transition: transform .3s ease-out, box-shadow .3s ease-out, border-color .2s ease-out, background-color .2s ease-out;
+}
+html .nl-card:focus-within { transform: translateY(-2px); box-shadow: 0 12px 32px -16px rgba(43, 32, 38, .18); }
+
+/* Images inside a rounded overflow-hidden frame: slow, small zoom on hover */
+html .nl-zoom { transition: transform .9s var(--nl-ease); }
+
+@media (hover: hover) {
+  html .nl-card:hover { transform: translateY(-2px); box-shadow: 0 12px 32px -16px rgba(43, 32, 38, .18); }
+  :hover > .nl-zoom,
+  .nl-card:hover .nl-zoom { transform: scale(1.035); }
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+/* Links and buttons: one consistent color fade (Tailwind transition classes still override per element) */
+a, button, [role="button"] {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
 }
 
-/* Animation delays */
-.delay-100 { transition-delay: 100ms; }
-.delay-200 { transition-delay: 200ms; }
-.delay-300 { transition-delay: 300ms; }
-.delay-400 { transition-delay: 400ms; }
-
-/* Custom grid layout rules */
-.tech-grid {
-  display: grid;
-  border-top: 1px solid #E6E2DA;
-  border-left: 1px solid #E6E2DA;
+/* Coral focus ring for keyboard users; lighter coral on dark surfaces */
+html :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #B4453F;
+  outline-offset: 2px;
 }
-.tech-grid-cell {
-  border-bottom: 1px solid #E6E2DA;
-  border-right: 1px solid #E6E2DA;
-  padding: 2rem;
-  background-color: #FFFFFF;
-}
+html :is(footer, .bg-slate-deep) :focus-visible { outline-color: #F28182; }
 
-/* Scroll progress indicator (Solid flat gold line) */
-#scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  background: #C28A00;
-  z-index: 100;
-  width: 100%;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.1s ease-out;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; /* not 0: transitionend still fires (solutions tab height reset relies on it) */
+    transition-delay: 0s !important;
+  }
+  html.js .reveal:not(.is-visible) { opacity: 1; transform: none; }
+  html .nl-card:hover, html .nl-card:focus-within, html .nl-zoom { transform: none !important; }
 }
 
 /* Custom Form Input Enhancements (spec style) */
@@ -83,9 +83,9 @@ html {
   width: 100%;
   padding: 0.75rem 1rem;
   background: #FFFFFF;
-  border: 1px solid #E6E2DA;
-  border-radius: 4px;
-  color: #1E293B;
+  border: 1px solid #E8D9CF;
+  border-radius: 0.75rem;
+  color: #2B2026;
   font-family: 'Manrope', sans-serif;
   font-size: 0.875rem;
   transition: border-color 0.2s ease;
@@ -93,7 +93,7 @@ html {
 
 .form-input:focus {
   outline: none;
-  border-color: #1E293B;
+  border-color: #2B2026;
 }
 
 /* Tab Switch transitions */
@@ -102,26 +102,11 @@ html {
   overflow: hidden;
 }
 
-.tab-pane {
-  transition: opacity 0.25s ease;
-  opacity: 0;
-  display: none;
-}
-
-.tab-pane.active-pane {
-  opacity: 1;
-  display: block;
-}
-
-/* Tab Buttons */
-.tab-active {
-  color: #C28A00 !important; /* Solar Gold */
-  border-bottom: 2px solid #C28A00 !important;
-}
-.tab-inactive {
-  color: #5C6370 !important; /* Secondary text */
-  border-bottom: 2px solid transparent !important;
-}
+/* Visibility comes from Tailwind's .hidden (repeated here in case Tailwind's CDN styles are late),
+   so switchTab() can measure the incoming pane's real height; it fades in when .active-pane lands. */
+.tab-pane { transition: opacity .25s ease-out; }
+.tab-pane:not(.active-pane) { opacity: 0; }
+.tab-pane.hidden { display: none; }
 
 /* Navigation Drawer */
 [id="nav-drawer"][hidden],
@@ -145,82 +130,11 @@ html {
   }
 }
 
-/* Dynamic header changes on scroll */
-#site-header {
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-  border-bottom: 1px solid transparent;
-}
-
-/* Default transparent state for pages with transparent header option */
-body.has-transparent-header #site-header:not(.scrolled) {
-  background-color: transparent;
-  border-color: transparent;
-}
-
-body.has-transparent-header #site-header:not(.scrolled) .nav-link {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-body.has-transparent-header #site-header:not(.scrolled) .nav-link:hover {
-  color: #C28A00;
-}
-
-body.has-transparent-header #site-header:not(.scrolled) .nav-link.active-link {
-  color: #C28A00;
-  border-bottom-color: #C28A00;
-}
-
-/* Show and hide logo versions based on header state */
-.brand-logo-light {
-  display: none;
-}
-.brand-logo-dark {
-  display: block;
-}
-
-/* On transparent header, when NOT scrolled */
-body.has-transparent-header #site-header:not(.scrolled) .brand-logo-light {
-  display: block;
-  filter: brightness(0) invert(1);
-}
-body.has-transparent-header #site-header:not(.scrolled) .brand-logo-dark {
-  display: none;
-}
-
-body.has-transparent-header #site-header:not(.scrolled) #drawer-open-btn {
-  color: white;
-}
-
-/* Scrolled state or default state for standard pages */
-#site-header.scrolled,
-body:not(.has-transparent-header) #site-header {
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
-  background-color: rgba(253, 251, 247, 0.95);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom-color: rgba(230, 226, 218, 0.8);
-}
-
-#site-header.scrolled .nav-link,
-body:not(.has-transparent-header) #site-header .nav-link {
-  color: #5C6370;
-}
-
-#site-header.scrolled .nav-link:hover,
-body:not(.has-transparent-header) #site-header .nav-link:hover {
-  color: #1E293B;
-}
-
-#site-header.scrolled .nav-link.active-link,
-body:not(.has-transparent-header) #site-header .nav-link.active-link {
-  color: #1E293B;
-  border-bottom-color: #1E293B;
-}
-
-#site-header.scrolled #drawer-open-btn,
-body:not(.has-transparent-header) #site-header #drawer-open-btn {
-  color: #5C6370;
+/* Header: soft shadow and fuller background once the page scrolls (class toggled in common.js) */
+#main-header.is-scrolled {
+  background-color: #FFFFFF; /* solid: no page text ghosting behind the logo */
+  border-bottom-color: rgba(232, 217, 207, .7);
+  box-shadow: 0 10px 28px -20px rgba(43, 32, 38, .35);
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
@@ -238,8 +152,13 @@ body:not(.has-transparent-header) #site-header #drawer-open-btn {
   visibility: visible;
 }
 
-
-
-
-
-
+/* Logo mood: sunrise gradient (sun -> peach -> coral) used in small doses */
+:root { --nl-sunrise: linear-gradient(90deg, #FDE38C 0%, #F6B282 50%, #F28182 100%); }
+#main-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--nl-sunrise);
+}
+::selection { background: #F6B282; color: #2B2026; }

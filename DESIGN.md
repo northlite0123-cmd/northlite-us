@@ -2,11 +2,14 @@
 name: NorthLite Solar Design System
 description: The Solar Grid Spec — A restrained, engineering-led tech-spec brand design system.
 colors:
-  primary: "#795900"
-  neutral-bg: "#FDFBF7"
-  neutral-text: "#1E293B"
-  neutral-muted: "#515F79"
-  border: "#E6E2DA"
+  primary: "#B4453F"
+  logo-sun: "#FDE38C"
+  logo-peach: "#F6B282"
+  logo-coral: "#F28182"
+  neutral-bg: "#FEFDF8"
+  neutral-text: "#2B2026"
+  neutral-muted: "#6B5E5C"
+  border: "#E8D9CF"
   surface-card: "#FFFFFF"
 typography:
   display:
@@ -66,16 +69,21 @@ Key Characteristics:
 
 ## 2. Colors
 
-The color strategy is strictly **Restrained**. The brand relies on tinted warm neutrals for background structures, using a single solar gold accent sparingly to draw attention to interactive elements or primary calls-to-action.
+The palette comes from the logo: a sunrise gradient (sun #FDE38C, peach #F6B282, coral #F28182) on cream. The gradient is decorative and used in small doses (header hairline, illustration accents). Text and filled buttons use the deeper coral so they meet WCAG AA.
 
 ### Primary
-- **Solar Gold** (#795900): Used strictly as an accent color for key interactive states and highlights. 
+- **Deep Coral** (#B4453F): links, labels, filled buttons (white text 5.4:1, on cream 5.3:1).
+- **Logo Coral** (#F28182): accents on dark surfaces only.
+- **Logo Sun** (#FDE38C): labels and icons on dark surfaces only.
 
 ### Neutral
-- **Warm Clay White** (#FDFBF7): The primary background color. Tinted warm towards natural stone to feel solid and tactile.
-- **Slate Deep** (#1E293B): The primary typography and dark background element color.
-- **Muted Slate** (#515F79): Secondary text, labels, and metadata.
-- **Clay Border** (#E6E2DA): 1px structural grid lines, divider rules, and input outlines.
+- **Logo Cream** (#FEFDF8): the primary background color.
+- **Plum Charcoal** (#2B2026): typography and dark sections.
+- **Warm Muted** (#6B5E5C): secondary text, labels, and metadata.
+- **Warm Border** (#E8D9CF): dividers and input outlines.
+
+### Shape
+- Buttons are pill-shaped (`rounded-full`), echoing the logo's round stroke caps. Cards stay square-cornered.
 - **Solid White** (#FFFFFF): Container backgrounds.
 
 **The Less-Than-10 Rule.** The primary accent (Solar Gold) must never cover more than 10% of any given viewport. Its rarity is what gives it visual strength.

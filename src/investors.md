@@ -1,12 +1,13 @@
 ---
 layout: platform.njk
 title: "Investors and Partners"
-description: "How to request a conversation with NorthLite Solar Inc. Data-room access and any investment discussion follow a counsel-approved pathway. This page is not a securities offering."
+seo_title: "Investors and Partners | NorthLite Solar"
+description: "Request a conversation with NorthLite Solar Inc. on partnerships or capital. Data-room access follows a counsel-approved pathway. Not a securities offering."
 hero:
   kicker: "Inquiries"
   title: "A documented way in."
   lede: "Partnerships, technical collaboration, and capital introductions use one path: a written inquiry, a fit review, and materials shared only when the recipient is allowed to receive them."
-  image: "/assets/images/art/data-room.svg"
+  image: "/assets/images/photos/data-room.jpg"
 blocks:
   - type: note
     kicker: "Read this first"

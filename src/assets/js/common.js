@@ -1,17 +1,10 @@
-// Common layout injector and animation controller for NorthLite Solar website
+// Common site behaviour for NorthLite Solar: mobile drawer, scroll reveal, header state
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Initialize Navigation Drawer (Mobile)
-    initMobileDrawer();
-
-    // 2. Initialize Scroll Reveal Animations
+    // Reveal first: if anything below throws, content still gets shown.
     initScrollReveal();
-
-    // 3. Initialize Fluid Scroll Effects & Progress Bar
-    initScrollEffects();
-
-    // 4. Initialize Solar Panel Project Slideshow
-    initHeroSlideshow();
+    initMobileDrawer();
+    initHeaderState();
 });
 
 // Controls the mobile drawer behavior
@@ -48,91 +41,42 @@ function initMobileDrawer() {
     });
 }
 
-// Intersection Observer for scroll animated elements
+// Scroll reveal: elements fade up once as they enter; items entering together stagger slightly.
 function initScrollReveal() {
     const reveals = document.querySelectorAll('.reveal');
-    if (reveals.length === 0) return;
-
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                // Unobserve once revealed
-                observer.unobserve(entry.target);
-            }
-        });
-    }, {
-        root: null,
-        threshold: 0.1,
-        rootMargin: '0px 0px -40px 0px'
-    });
-
-    reveals.forEach(el => {
-        revealObserver.observe(el);
-    });
-}
-
-// Custom fluid scroll effects and flat progress indicator
-function initScrollEffects() {
-    const header = document.getElementById('site-header');
-    const progressBar = document.getElementById('scroll-progress');
-
-    window.addEventListener('scroll', () => {
-        // 1. Update Scroll Progress Bar (using scaleX on GPU layer)
-        const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrolledPercent = height > 0 ? (winScroll / height) * 100 : 0;
-        
-        if (progressBar) {
-            progressBar.style.transform = `scaleX(${scrolledPercent / 100})`;
-        }
-
-        // 2. Shrink/Style Header on Scroll
-        if (header) {
-            if (window.scrollY > 40) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        }
-    });
-
-    // Run once at start in case page is loaded scrolled down
-    if (header && window.scrollY > 40) {
-        header.classList.add('scrolled');
-    }
-}
-
-// Hero Slideshow Controller (Simplified class cycler)
-function initHeroSlideshow() {
-    const slideshow = document.getElementById('hero-slideshow');
-    if (!slideshow) return;
-
-    const slides = slideshow.querySelectorAll('.hero-slide');
-    if (slides.length === 0) return;
-
-    let currentSlide = 0;
-    const slideDuration = 6000; // 6 seconds
-
-    function showSlide(index) {
-        slides.forEach((slide, i) => {
-            if (i === index) {
-                slide.classList.remove('opacity-0');
-                slide.classList.add('opacity-100', 'active-slide');
-            } else {
-                slide.classList.remove('opacity-100', 'active-slide');
-                slide.classList.add('opacity-0');
-            }
-        });
+    // Loaded late (the CSS failsafe may already have shown content) or no IO support: just show everything.
+    if (performance.now() > 2500 || !('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.remove('reveal'));
+        return;
     }
 
-    // Init first slide
-    showSlide(0);
+    const observer = new IntersectionObserver((entries) => {
+        let i = 0;
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const delay = Math.min(i++ * 65, 250);
+            el.style.setProperty('--nl-delay', delay + 'ms');
+            el.classList.add('is-visible');
+            observer.unobserve(el);
+            // Done revealing: drop .reveal so the element's own transitions (hover lift etc.) apply again.
+            setTimeout(() => {
+                el.classList.remove('reveal');
+                el.style.removeProperty('--nl-delay');
+            }, delay + 700);
+        });
+    // ponytail: threshold 0 + bottom margin instead of a ratio, so very tall blocks on phones still trigger.
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
 
-    // Set interval for slides
-    setInterval(() => {
-        currentSlide = (currentSlide + 1) % slides.length;
-        showSlide(currentSlide);
-    }, slideDuration);
+    reveals.forEach((el) => observer.observe(el));
+    document.documentElement.classList.add('nl-motion'); // disarms the CSS failsafe
 }
 
+// Header gets a soft shadow once the page has scrolled a little
+function initHeaderState() {
+    const header = document.getElementById('main-header');
+    if (!header) return;
+    const update = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+}

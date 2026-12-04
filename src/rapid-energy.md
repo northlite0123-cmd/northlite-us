@@ -1,7 +1,8 @@
 ---
 layout: platform.njk
 title: "Rapid Energy Solutions"
-description: "NorthLite Rapid Energy Unit: a containerized solar and storage package. Compliance status is published with the product. Emergency-deployment claims follow completed certification for the intended configuration."
+seo_title: "Rapid Energy Unit, Containerized Solar | NorthLite"
+description: "The NorthLite Rapid Energy Unit is a containerized solar and battery storage package. Compliance status is published per configuration before emergency use."
 hero:
   kicker: "Product family 03"
   title: "Rapid Energy Unit"

@@ -1,12 +1,13 @@
 ---
 layout: platform.njk
 title: "Maryland and the United States"
-description: "NorthLite Solar Inc. is headquartered in Silver Spring, Montgomery County, Maryland. Q2 2027 is the operational launch of the U.S. platform."
+seo_title: "Silver Spring, Maryland Headquarters | NorthLite Solar"
+description: "NorthLite Solar Inc. has been in Silver Spring, Montgomery County, Maryland since October 2024. Q2 2027 is the operational launch of the U.S. platform."
 hero:
   kicker: "8070 Georgia Avenue, Suite 204"
   title: "Silver Spring is the U.S. headquarters."
   lede: "NorthLite Solar Inc. has been established in Montgomery County since October 2024. Q2 2027 is when the platform starts operating in public: products, partnerships, capital structure, diaspora service, and a climate voice."
-  image: "/assets/images/art/maryland-skyline.svg"
+  image: "/assets/images/photos/maryland-skyline.jpg"
 blocks:
   - type: prose
     kicker: "Role of the office"

@@ -1,7 +1,7 @@
 ---
 layout: "page.njk"
 title: "Privacy Policy"
-description: "How NorthLite Solar Inc. collects, uses, and protects personal information submitted through this website."
+description: "How NorthLite Solar Inc. collects, uses, and protects personal information sent through this website's contact, consultation, and donation forms."
 permalink: "/privacy/"
 ---
 

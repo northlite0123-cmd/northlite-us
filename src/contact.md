@@ -1,11 +1,14 @@
 ---
 layout: "contact.njk"
 title: "Contact"
-description: "Contact NorthLite Solar Inc. in Silver Spring for smart solar, the diaspora desk, climate finance introductions, donor partnerships, and speaking requests."
+seo_title: "Contact NorthLite Solar | Silver Spring, Maryland"
+description: "Contact NorthLite Solar Inc. in Silver Spring, MD about smart solar, the diaspora desk, climate finance introductions, donor partnerships, or speaking requests."
+og_image: "/assets/images/photos/maryland-skyline.jpg"
 hero:
   title: "Contact"
   subtitle: "Silver Spring desk for products, diaspora projects, donor partnerships, and institutional introductions."
-  image: "/assets/images/nL-fl1-915x1024.png"
+  image: "/assets/images/photos/contact-desk.jpg"
+  image_alt: "Team member taking a customer call at a desk, laptop and notebook open"
 header:
   tagline: "Silver Spring"
   title: "Write to the desk that owns the work."

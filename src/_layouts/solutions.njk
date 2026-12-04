@@ -3,18 +3,12 @@ layout: "base.njk"
 ---
 <main class="pt-[72px] md:pt-[80px] bg-background">
 
-    <!-- Hero Section -->
-    <section class="relative h-[40vh] min-h-[350px] flex items-center justify-center overflow-hidden border-b border-outline-variant/20">
-        <div class="absolute inset-0 z-0">
-            <img alt="Solar Power Installation Roof" class="w-full h-full object-cover object-center" src="{{ hero.image }}"/>
-            <div class="absolute inset-0 bg-slate-deep/75"></div>
-        </div>
-        <div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto reveal pt-16 md:pt-20">
-            <p class="font-mono text-xs text-primary uppercase tracking-widest mb-4">{{ hero.tagline }}</p>
-            <h1 class="font-display-lg text-headline-lg-mobile md:text-[48px] text-pure-white mb-6 max-w-4xl mx-auto leading-tight font-bold tracking-tight">{{ hero.title }}</h1>
-            <p class="font-body-lg text-body-md text-surface-variant max-w-2xl mx-auto leading-relaxed">{{ hero.description }}</p>
-        </div>
-    </section>
+    <!-- Hero -->
+    {% set h_kicker = hero.tagline %}
+    {% set h_title = hero.title %}
+    {% set h_body = hero.description %}
+    {% set h_image = hero.image %}
+    {% include "hero.njk" %}
 
     <!-- Solutions Switcher -->
     <section class="py-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="solutions">
@@ -25,9 +19,9 @@ layout: "base.njk"
         </div>
         
         <!-- Tabs Menu -->
-        <div class="flex overflow-x-auto no-scrollbar whitespace-nowrap border-b border-outline-variant/30 mb-12 reveal justify-start" id="solutions-tabs">
+        <div class="flex flex-wrap gap-2 mb-12 reveal justify-start" id="solutions-tabs">
             {% for tab in switcher.tabs %}
-            <button class="px-6 md:px-8 py-4 font-mono text-xs uppercase tracking-wider {% if loop.first %}tab-active{% else %}tab-inactive{% endif %} font-bold transition-all flex-shrink-0" id="btn-{{ tab.id }}" onclick="switchTab('{{ tab.id }}')">{{ tab.name }}</button>
+            <button type="button" class="px-6 md:px-7 py-3 rounded-full border font-mono text-xs uppercase tracking-wider font-bold transition-colors flex-shrink-0 {% if loop.first %}bg-primary border-primary text-pure-white{% else %}bg-surface border-outline-variant text-secondary hover:border-primary hover:text-primary{% endif %}" id="btn-{{ tab.id }}" aria-controls="{{ tab.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" onclick="switchTab('{{ tab.id }}')">{{ tab.name }}</button>
             {% endfor %}
         </div>
 
@@ -35,7 +29,7 @@ layout: "base.njk"
         <div class="tab-content-wrapper min-h-[450px]">
             {% for tab in switcher.tabs %}
             <!-- Tab Content ({{ tab.name }}) -->
-            <div class="tab-content tab-pane {% if loop.first %}active-pane{% else %}hidden{% endif %} flex flex-col gap-12 reveal" id="{{ tab.id }}">
+            <div class="tab-content tab-pane {% if loop.first %}active-pane{% else %}hidden{% endif %} space-y-12 reveal" id="{{ tab.id }}">
                 <div class="grid md:grid-cols-2 gap-12 items-center">
                     <div class="order-2 md:order-1">
                         <h3 class="font-headline-md text-2xl text-slate-deep mb-4 font-bold">{{ tab.title }}</h3>
@@ -53,13 +47,18 @@ layout: "base.njk"
                         </ul>
                         {% endif %}
                         <div class="flex gap-4">
-                            <a href="/contact" class="bg-primary text-pure-white font-mono text-xs uppercase tracking-wider px-6 py-3 rounded-sm hover:bg-slate-deep transition-all">
+                            <a href="/contact" class="bg-primary text-pure-white font-mono text-xs uppercase tracking-wider px-6 py-3 rounded-full hover:bg-slate-deep transition-all">
                                 Get a Quote
                             </a>
                         </div>
                     </div>
-                    <div class="order-1 md:order-2 border border-outline-variant/30 h-[300px] md:h-[400px] overflow-hidden rounded-sm">
-                        <img alt="{{ tab.title }}" class="w-full h-full object-cover" src="{{ tab.image }}"/>
+                    <div class="order-1 md:order-2 border border-outline-variant/60 h-[300px] md:h-[400px] overflow-hidden rounded-2xl bg-surface-container-low flex items-center justify-center">
+                        {% if "placeholder" in tab.image %}
+                        {# ponytail: placeholder.svg is the pale mark on near-white; show the deep mark until real photos land #}
+                        <img alt="" aria-hidden="true" class="w-20 h-20" src="/assets/images/brand/northlite-mark-color.svg"/>
+                        {% else %}
+                        <img alt="{{ tab.name }}: {{ tab.title }}" class="w-full h-full object-cover nl-zoom" src="{{ tab.image }}"/>
+                        {% endif %}
                     </div>
                 </div>
 
@@ -67,13 +66,13 @@ layout: "base.njk"
                 <!-- Bottom section: Core Benefits & Features -->
                 <div>
                     <h4 class="font-mono text-xs text-primary mb-8 tracking-widest uppercase text-left">Core Benefits &amp; Features</h4>
-                    <div class="tech-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                         {% for benefit in tab.benefits %}
-                        <div class="tech-grid-cell flex flex-col justify-start">
-                            <div class="font-mono text-[10px] text-primary uppercase tracking-widest mb-4">
+                        <div class="rounded-2xl border border-outline-variant bg-surface p-6 md:p-8 flex flex-col justify-start nl-card">
+                            <div class="font-mono text-xs text-primary uppercase tracking-widest mb-4">
                                 {{ benefit.title }}
                             </div>
-                            <p class="font-body-md text-xs text-secondary leading-relaxed">{{ benefit.description }}</p>
+                            <p class="font-body-md text-sm text-secondary leading-relaxed">{{ benefit.description }}</p>
                         </div>
                         {% endfor %}
                     </div>
@@ -93,37 +92,45 @@ layout: "base.njk"
                 <p class="font-body-md text-body-md text-secondary max-w-2xl mt-4 leading-relaxed">{{ services.description }}</p>
             </div>
             
-            <div class="tech-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {% for svc in services.list %}
                 {% if svc.special %}
                 <!-- Special Big Feature Card -->
-                <div class="tech-grid-cell lg:col-span-2 flex flex-col justify-between bg-slate-deep text-pure-white relative min-h-[400px]">
+                <div class="rounded-2xl p-8 md:p-10 flex flex-col justify-between bg-slate-deep text-pure-white relative nl-card">
                     <div>
-                        <span class="font-mono text-[10px] text-primary-fixed uppercase tracking-widest mb-3 block">Special Operation: {{ svc.badge }}</span>
+                        {% if svc.image and not ("placeholder" in svc.image) %}
+                        <div class="aspect-[16/10] w-full overflow-hidden rounded-xl mb-6">
+                            <img class="w-full h-full object-cover nl-zoom" alt="{{ svc.title }}" src="{{ svc.image }}"/>
+                        </div>
+                        {% endif %}
+                        <span class="font-mono text-xs text-primary-fixed uppercase tracking-widest mb-3 block">Special Operation: {{ svc.badge }}</span>
                         <h3 class="font-headline-md text-2xl text-pure-white mb-4 font-bold">{{ svc.title }}</h3>
                         <p class="font-body-md text-sm text-surface-variant/80 leading-relaxed mb-6">
                             {{ svc.description }}
                         </p>
                     </div>
-                    <div class="flex flex-wrap items-center justify-between border-t border-white/10 pt-4 mt-auto">
-                        <span class="font-mono text-[9px] text-primary-fixed uppercase tracking-wider">{{ svc.status }}</span>
-                        <span class="font-mono text-[9px] text-eco-growth uppercase tracking-wider flex items-center gap-1">
-                            <span class="w-1.5 h-1.5 bg-eco-growth rounded-full inline-block"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 mt-auto">
+                        <span class="font-mono text-[11px] text-primary-fixed uppercase tracking-wider rounded-full border border-primary-fixed/40 px-3 py-1">{{ svc.status }}</span>
+                        <span class="font-mono text-[11px] text-surface-variant uppercase tracking-wider rounded-full border border-white/20 px-3 py-1">
                             {{ svc.audit }}
                         </span>
                     </div>
                 </div>
                 {% else %}
                 <!-- Regular Service Card -->
-                <div class="tech-grid-cell flex flex-col justify-between">
+                <div class="rounded-2xl border border-outline-variant bg-surface p-8 flex flex-col justify-between nl-card">
                     <div>
-                        <span class="font-mono text-[10px] text-primary uppercase tracking-widest mb-3 block">Service</span>
+                        <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block">Service</span>
                         <h3 class="font-headline-md text-lg text-slate-deep mb-3 font-bold">{{ svc.title }}</h3>
                         <p class="font-body-md text-sm text-secondary leading-relaxed mb-6">{{ svc.description }}</p>
                     </div>
                     {% if svc.image %}
-                    <div class="w-full h-44 border border-outline-variant/20 overflow-hidden mt-4">
-                        <img class="w-full h-full object-cover" alt="{{ svc.title }}" src="{{ svc.image }}"/>
+                    <div class="w-full h-44 rounded-xl border border-outline-variant/60 overflow-hidden mt-4 bg-surface-container-low flex items-center justify-center">
+                        {% if "placeholder" in svc.image %}
+                        <img alt="" aria-hidden="true" class="w-14 h-14" src="/assets/images/brand/northlite-mark-color.svg"/>
+                        {% else %}
+                        <img class="w-full h-full object-cover nl-zoom" alt="{{ svc.title }}" src="{{ svc.image }}"/>
+                        {% endif %}
                     </div>
                     {% endif %}
                 </div>
@@ -141,13 +148,13 @@ layout: "base.njk"
             <p class="font-body-md text-body-md text-secondary max-w-2xl mt-4 leading-relaxed">{{ timeline.description }}</p>
         </div>
         
-        <div class="tech-grid grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {% for step in timeline.steps %}
-            <div class="tech-grid-cell flex flex-col justify-start">
+            <div class="rounded-2xl border border-outline-variant bg-surface p-6 flex flex-col justify-start">
                 <div class="font-mono text-xs text-primary uppercase tracking-widest mb-4">
                     Step {{ step.number }}: {{ step.title }}
                 </div>
-                <p class="font-body-md text-xs text-secondary leading-relaxed">{{ step.description }}</p>
+                <p class="font-body-md text-sm text-secondary leading-relaxed">{{ step.description }}</p>
             </div>
             {% endfor %}
         </div>
@@ -156,9 +163,9 @@ layout: "base.njk"
 
 <script>
     function switchTab(tabId) {
-        const activeClass = 'tab-active';
-        const inactiveClass = 'tab-inactive';
-        
+        const activeClass = ['bg-primary', 'border-primary', 'text-pure-white'];
+        const inactiveClass = ['bg-surface', 'border-outline-variant', 'text-secondary', 'hover:border-primary', 'hover:text-primary'];
+
         const wrapper = document.querySelector('.tab-content-wrapper');
         const currentActivePane = document.querySelector('.tab-content:not(.hidden)');
         const nextPane = document.getElementById(tabId);
@@ -166,20 +173,23 @@ layout: "base.njk"
         if (!nextPane || currentActivePane === nextPane) return;
         
         document.querySelectorAll('#solutions-tabs button').forEach(button => {
-            button.classList.remove(activeClass);
-            button.classList.add(inactiveClass);
+            button.classList.remove(...activeClass);
+            button.classList.add(...inactiveClass);
+            button.setAttribute('aria-pressed', 'false');
         });
         const activeBtn = document.getElementById(`btn-${tabId}`);
         if (activeBtn) {
-            activeBtn.classList.remove(inactiveClass);
-            activeBtn.classList.add(activeClass);
+            activeBtn.classList.remove(...inactiveClass);
+            activeBtn.classList.add(...activeClass);
+            activeBtn.setAttribute('aria-pressed', 'true');
         }
 
         wrapper.style.transition = 'height 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
         wrapper.style.willChange = 'height';
 
+        let currentHeight = 0;
         if (currentActivePane) {
-            const currentHeight = wrapper.offsetHeight;
+            currentHeight = wrapper.offsetHeight;
             wrapper.style.height = currentHeight + 'px';
             void wrapper.offsetHeight;
 
@@ -191,6 +201,8 @@ layout: "base.njk"
         const targetHeight = nextPane.offsetHeight;
 
         wrapper.style.height = targetHeight + 'px';
+        // Same height = no transition, so transitionend never fires; release the fixed height now.
+        if (targetHeight === currentHeight) wrapper.style.height = 'auto';
 
         setTimeout(() => {
             nextPane.classList.add('active-pane');

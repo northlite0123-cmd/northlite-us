@@ -3,27 +3,16 @@ layout: "base.njk"
 ---
 <main class="pt-[72px] md:pt-[80px] bg-background">
 
-    <!-- Hero Section -->
-    <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-20 reveal">
-        <div class="relative w-full h-[40vh] md:h-[48vh] rounded-sm overflow-hidden border border-outline-variant/30">
-            <img alt="{{ title }} Hero Image" class="absolute inset-0 w-full h-full object-cover" src="{{ hero.image }}"/>
-            <div class="absolute inset-0 bg-gradient-to-r from-slate-deep/95 via-slate-deep/75 to-transparent flex items-center p-8 md:p-14">
-                <div class="max-w-3xl">
-                    <span class="font-mono text-xs text-primary uppercase tracking-widest mb-3 block font-bold">Impact &amp; Sustainability</span>
-                    <h1 class="font-display-lg text-3xl md:text-4xl lg:text-[50px] text-pure-white mb-4 leading-tight font-bold tracking-tight">
-                        {{ hero.title }}
-                    </h1>
-                    <p class="font-body-lg text-body-md text-secondary-fixed-dim/95 leading-relaxed">
-                        {{ hero.subtitle }}
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- Hero -->
+    {% set h_kicker = "Impact &amp; Sustainability" %}
+    {% set h_title = hero.title %}
+    {% set h_body = hero.subtitle %}
+    {% set h_image = hero.image %}
+    {% include "hero.njk" %}
 
     <!-- Intro Section (Clean Corporate Feature Card) -->
     <section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 reveal">
-        <div class="bg-pure-white rounded-sm p-8 md:p-12 border border-outline-variant/30 text-center max-w-4xl mx-auto shadow-sm">
+        <div class="bg-pure-white rounded-2xl p-8 md:p-12 border border-outline-variant/30 text-center max-w-4xl mx-auto shadow-sm">
             <div class="w-14 h-14 rounded-full bg-surface-container-low border border-outline-variant/20 flex items-center justify-center mx-auto mb-6 text-primary">
                 <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
@@ -43,12 +32,12 @@ layout: "base.njk"
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {% for pillar in pillars.list %}
-            <div class="bg-pure-white border border-outline-variant/30 rounded-sm p-8 flex flex-col justify-between shadow-sm hover:border-primary transition-all duration-300">
+            <div class="nl-card bg-pure-white border border-outline-variant/30 rounded-2xl p-8 flex flex-col justify-between shadow-sm hover:border-primary/40 transition-all duration-300">
                 <div>
                     <!-- Pillar Header & Vector Icon -->
                     <div class="flex items-center justify-between mb-6 pb-3 border-b border-outline-variant/20">
                         <span class="font-mono text-xs text-primary uppercase tracking-wider font-bold">Pillar 0{{ loop.index }}</span>
-                        <div class="w-10 h-10 rounded-sm bg-surface-container-low border border-outline-variant/20 flex items-center justify-center text-primary">
+                        <div class="w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant/20 flex items-center justify-center text-primary">
                             {% if loop.index == 1 %}
                             <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
                             {% elif loop.index == 2 %}
@@ -61,8 +50,13 @@ layout: "base.njk"
 
                     <!-- Unique Pillar Image Frame (Natural Colors) -->
                     {% if pillar.image %}
-                    <div class="aspect-[16/10] w-full border border-outline-variant/20 overflow-hidden rounded-sm mb-6 bg-slate-50">
-                        <img alt="{{ pillar.title }}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" src="{{ pillar.image }}"/>
+                    <div class="aspect-[16/10] w-full border border-outline-variant/20 overflow-hidden rounded-xl mb-6 bg-surface-container-low flex items-center justify-center">
+                        {% if "placeholder" in pillar.image %}
+                        {# ponytail: placeholder.svg is the pale mark on near-white; show the deep mark until real photos land #}
+                        <img alt="" aria-hidden="true" class="w-16 h-16" src="/assets/images/brand/northlite-mark-color.svg"/>
+                        {% else %}
+                        <img alt="{{ pillar.title }}" class="nl-zoom w-full h-full object-cover" src="{{ pillar.image }}"/>
+                        {% endif %}
                     </div>
                     {% endif %}
 
@@ -99,11 +93,11 @@ layout: "base.njk"
             </div>
             <p class="font-body-md text-sm text-secondary max-w-md leading-relaxed">{{ dashboard.note }}</p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-outline-variant/30 border border-outline-variant/30">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-outline-variant/30 border border-outline-variant/30 rounded-2xl overflow-hidden">
             {% for m in dashboard.metrics %}
             <div class="bg-pure-white p-6">
                 <span class="font-mono text-[11px] text-secondary uppercase tracking-wider block mb-3">{{ m.label }}</span>
-                <span class="font-display-lg text-2xl text-slate-deep/40 font-bold block mb-2" aria-label="Not yet reported">&mdash;</span>
+                <span class="font-display-lg text-2xl text-outline font-bold block mb-2" role="img" aria-label="Not yet reported">&mdash;</span>
                 <span class="font-body-md text-xs text-secondary">{{ m.basis }}</span>
             </div>
             {% endfor %}
@@ -128,8 +122,8 @@ layout: "base.njk"
             {% endfor %}
         </div>
         <div class="mt-10 flex flex-wrap gap-4">
-            <a href="/donate" class="bg-primary text-pure-white font-body-md text-sm font-semibold px-6 py-3 rounded-sm hover:bg-slate-deep transition-colors">Fund a unit</a>
-            <a href="/contact" class="border border-slate-deep text-slate-deep font-body-md text-sm font-semibold px-6 py-3 rounded-sm hover:bg-slate-deep hover:text-pure-white transition-colors">Discuss a grant</a>
+            <a href="/donate" class="bg-primary text-pure-white font-body-md text-sm font-semibold px-6 py-3 rounded-full hover:bg-slate-deep transition-colors">Fund a unit</a>
+            <a href="/contact" class="border border-slate-deep text-slate-deep font-body-md text-sm font-semibold px-6 py-3 rounded-full hover:bg-slate-deep hover:text-pure-white transition-colors">Discuss a grant</a>
         </div>
     </section>
     {% endif %}
@@ -143,11 +137,11 @@ layout: "base.njk"
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {% for sdg in sdgs.list %}
-            <div class="bg-pure-white border border-outline-variant/30 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-primary transition-all duration-300">
+            <div class="nl-card bg-pure-white border border-outline-variant/30 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:border-primary/40 transition-all duration-300">
                 <div>
                     <div class="flex items-center justify-between mb-4 pb-3 border-b border-outline-variant/15">
                         <span class="font-mono text-xs font-bold text-primary uppercase tracking-wider">{{ sdg.goal }}</span>
-                        <div class="w-9 h-9 rounded-sm bg-surface-container-low border border-outline-variant/20 flex items-center justify-center text-primary">
+                        <div class="w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant/20 flex items-center justify-center text-primary">
                             {% if loop.index == 1 %}
                             <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                             {% elif loop.index == 2 %}
@@ -159,9 +153,9 @@ layout: "base.njk"
                             {% endif %}
                         </div>
                     </div>
-                    <h4 class="font-headline-md text-slate-deep text-base font-bold mb-3 leading-snug">
+                    <h3 class="font-headline-md text-slate-deep text-base font-bold mb-3 leading-snug">
                         {{ sdg.name }}
-                    </h4>
+                    </h3>
                     <p class="font-body-md text-xs text-secondary leading-relaxed">
                         {{ sdg.description }}
                     </p>

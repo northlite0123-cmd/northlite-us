@@ -1,12 +1,13 @@
 ---
 layout: platform.njk
 title: "Climate Voice"
-description: "NorthLite's climate-resilience agenda: energy access, adaptation, productive-use solar and water, and the financing gap for African commercial and industrial projects."
+seo_title: "African Climate Resilience Advocacy | NorthLite Solar"
+description: "NorthLite's climate voice on energy access, adaptation, solar water and irrigation, women's productive use, and the financing gap for African C&I solar."
 hero:
   kicker: "Climate voice"
   title: "African climate resilience, from project evidence."
   lede: "NorthLite speaks on energy access, adaptation, distributed resilience, water-energy-food linkages, women's productive use, and the financing gap facing African commercial and industrial solar."
-  image: "/assets/images/art/climate-voice-broadcast.svg"
+  image: "/assets/images/photos/climate-voice-broadcast.jpg"
 blocks:
   - type: prose
     kicker: "Stance"
