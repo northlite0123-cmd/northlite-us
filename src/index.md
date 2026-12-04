@@ -5,7 +5,7 @@ title: "NorthLite Solar Inc. | Maryland and Africa"
 seo_title: "NorthLite Solar Inc. | Clean Energy, Maryland and Africa"
 description: "NorthLite Solar Inc. of Silver Spring, Maryland: smart solar and storage, climate finance for African projects, diaspora energy services, and solar water."
 hero:
-  kicker: "Silver Spring, Maryland · Q2 2027"
+  kicker: "Silver Spring, Maryland · U.S. headquarters"
   heading: "Powering Resilience. Mobilizing Climate Capital. Connecting America and Africa."
   subheading: "NorthLite Solar Inc. is a Maryland-based clean-energy and climate-resilience company delivering smart solar and storage solutions, mobilizing patient capital for African energy projects, serving U.S.-based Ghanaians and the wider African diaspora with trusted energy solutions in Africa, expanding solar-powered water access, and advancing Africa's voice in the global climate conversation."
   primary_label: "Smart solar"
@@ -17,7 +17,7 @@ story:
   heading: "Ghana since 2009. Silver Spring since 2024."
   body: >-
     <p>The NorthLite journey began in Ghana. The company has operated as a renewable-energy business since 2009, growing from off-grid solar distribution and rural electrification into commercial and industrial solar, energy storage, project development, and financing.</p>
-    <p>A presence in Silver Spring, Maryland has been in place since October 2024. Q2 2027 is the operational launch of the U.S. platform: market validation, product compliance, local partnerships, capital structuring, and measurable commercial traction. The U.S. company is the commercial, capital, technology, and stakeholder interface. NorthLite's African operating network remains the execution engine for projects in Ghana and selected African markets.</p>
+    <p>A presence in Silver Spring, Maryland has been in place since October 2024. The next step is the operational launch of the U.S. platform: market validation, product compliance, local partnerships, capital structuring, and measurable commercial traction. The U.S. company is the commercial, capital, technology, and stakeholder interface. NorthLite's African operating network remains the execution engine for projects in Ghana and selected African markets.</p>
 why_us:
   heading: "Five engines. One platform."
   pillars:

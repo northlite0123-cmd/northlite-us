@@ -38,9 +38,9 @@ blocks:
         title: "African priorities in global rooms"
         body: "A seat for African operating experience in climate, university, and policy conversations that otherwise discuss the continent from a distance."
   - type: rows
-    kicker: "2027 program"
+    kicker: "Program"
     title: "The public outputs we are building."
-    intro: "These are management aims for the year. They are a work plan, not a claim that the record already exists."
+    intro: "These are current management aims. They are a work plan, not a claim that the record already exists."
     items:
       - label: "Forums"
         title: "Speaking"

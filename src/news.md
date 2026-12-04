@@ -9,11 +9,11 @@ hero:
   image: "/assets/images/photos/news-layout.jpg"
 intro:
   heading: "Notes from the platform"
-  body: "This is where NorthLite publishes launch updates, technical articles, project milestones, policy commentary, and verified impact stories. Figures appear here only after they are substantiated. The Q2 2027 Silver Spring launch is the current editorial frame."
+  body: "This is where NorthLite publishes launch updates, technical articles, project milestones, policy commentary, and verified impact stories. Figures appear here only after they are substantiated. The Silver Spring launch is the current editorial frame."
 articles:
   title: "Featured Articles"
   list:
-    - title: "What the Q2 2027 Silver Spring launch is for"
+    - title: "What the Silver Spring launch is for"
       published: "September 30, 2026"
       author: "NorthLite Solar Inc."
       summary: "NorthLite will use Silver Spring as the U.S. interface for five capabilities: smart solar and storage, African project execution, a counsel-gated climate-finance platform, a separated rural water program, and a diaspora energy desk. The note explains what is already true (a Maryland headquarters since October 2024, a Ghana operating history since 2009) and what the launch still has to prove."
